@@ -1,4 +1,4 @@
-const CACHE="pme-public-shell-v2-20261229",ROOT=new URL("index.html",self.registration.scope).href;
+const CACHE="pme-public-shell-v3-20261229",ROOT=new URL("index.html",self.registration.scope).href;
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(c=>c.add(new Request(ROOT,{cache:"reload",credentials:"omit"})))));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("pme-public-shell-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",event=>{
