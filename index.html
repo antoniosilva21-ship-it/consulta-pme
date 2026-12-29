@@ -751,9 +751,10 @@ function cpubTela(cod){try{const hh='#cpub-'+cod;if(location.hash!==hh&&history.
   if(v==='dev')return h+cpDev(cod)+'</section>';
   if(v==='ana'){const C=cpCfg(cod);return h+(C&&C.ed?cpAnaTela(cod):'<p class="nota">A Análise da Comissão é restrita aos Editores do painel.</p>')+'</section>'}
   const C=cpCfg(cod),st=C?cpSitu(C.cfg):'ab';
-  if(st!=='ab')return h+`<div class="cp-ok" role="status"><h3>${st==='enc'?'A consulta está encerrada':'A consulta ainda não foi aberta'}</h3><p>${st==='enc'?'Novas contribuições não são mais aceitas. A devolutiva continua disponível para consulta.':'A Secretaria ainda vai abrir o período de contribuições.'}</p><div class="cp-acts"><button type="button" class="btp cp-b" data-cp="ver:dev">Ver a devolutiva</button></div></div></section>`;
+  const prev=st==='ant'?`<div class="cp-escuta" role="note" style="border-color:#C9A227;background:#FBF4DF"><b>Prévia da consulta</b><span>Você já pode conhecer o diagnóstico, escolher seu perfil e ver os objetivos, metas e estratégias. O envio das contribuições abre em ${esc(cpDataIso((C&&C.cfg&&C.cfg.inicio)||'2027-01-15'))}.</span></div>`:'';
+  if(st==='enc')return h+`<div class="cp-ok" role="status"><h3>${st==='enc'?'A consulta está encerrada':'A consulta ainda não foi aberta'}</h3><p>${st==='enc'?'Novas contribuições não são mais aceitas. A devolutiva continua disponível para consulta.':'A Secretaria ainda vai abrir o período de contribuições.'}</p><div class="cp-acts"><button type="button" class="btp cp-b" data-cp="ver:dev">Ver a devolutiva</button></div></div></section>`;
   const esc0=P.origem==='escuta'?`<div class="cp-escuta" role="note"><b>Registro de escuta presencial</b><span>Você está registrando a contribuição de outra pessoa.</span></div>`:'';
-  const f={intro:cpIntro,id:cpIdent,diag:cpDiag,obj:cpObjTela,resumo:cpResumo,ok:cpOk}[P.et]||cpIntro;return h+esc0+f(cod,P,c)+'</section>'}
+  const f={intro:cpIntro,id:cpIdent,diag:cpDiag,obj:cpObjTela,resumo:cpResumo,ok:cpOk}[P.et]||cpIntro;return h+prev+esc0+f(cod,P,c)+'</section>'}
 const CP_LGPD='Seus dados são usados apenas para a elaboração do PME; nome e contato são opcionais; os relatórios não identificam pessoas; os dados ficam guardados até a aprovação da lei do PME e são excluídos em seguida.';
 function cpPolitica(cod){const c=npCtx(cod),C=cpCfg(cod),ct=C&&C.cfg&&C.cfg.contato;return `<details class="cp-pol"><summary>Política de privacidade</summary><div>
   <p>Esta consulta segue a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018).</p>
