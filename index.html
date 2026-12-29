@@ -1056,29 +1056,39 @@ html.no-motion .d-check .d-tick i,html.no-motion .d-check .d-ring{transform:none
 /* ---------- 7. Impressão ---------- */
 @media print{.d-rv{opacity:1!important;transform:none!important}.d-bar::after,.d-rip,.mo-burst,.pc-sk::after,.cp-prot::after,.cp-pb::after{display:none!important}}
 </style><style>
-html .cp .cp-hd.pc-hasmap{grid-template-columns:minmax(0,1fr) minmax(180px,280px);column-gap:20px}
-html .cp .cp-hd.pc-hasmap>.pc-map{grid-row:1/span 3;align-self:center;max-width:280px;width:100%}
-html .pc-map svg{height:240px;width:100%;overflow:hidden;display:block}
-html .pc-map .uf{vector-effect:non-scaling-stroke;stroke-width:.7px}
-html .pc-map .uf.on{fill:#d5ad42;stroke:#fff7db;stroke-width:1.2px}
-html .pc-map .pc-municipio{fill:#fff7d1;stroke:#063c31;stroke-width:2px;vector-effect:non-scaling-stroke}
-html .pc-map figcaption{display:block;text-align:center;font-size:.9rem;font-weight:700;line-height:1.4;color:#fff}
-.pc-map figcaption small{display:block;font-size:.75rem;font-weight:500}
-.pc-maptools{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:8px}
-.pc-maptools button{font:inherit;font-size:.8rem;font-weight:700;color:#fff;border:1px solid #E4D498;background:#074a3a;border-radius:8px;min-height:44px;padding:4px 8px;cursor:pointer}
-.pc-maptools button[aria-pressed=true]{background:#F4D36A;color:#083E32}
-.pc-maptools button:disabled{opacity:.7;cursor:wait}
-.pc-maptools button:focus-visible{outline:3px solid white;outline-offset:2px}
-.pme-data-summary{border:1px solid #d3e2da;border-radius:14px;padding:14px;margin:16px 0;background:#f5faf7;color:#153c31}
-.pme-data-summary h3{margin:0 0 8px;font-size:1.14rem}.pme-data-summary .pme-comp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.pme-data-summary .pme-comp-card{background:white;border:1px solid #d7e4dc;border-radius:10px;padding:10px;min-width:0}.pme-comp-card strong{display:block;font-size:1.2rem;color:#075b43}
-.pme-data-summary small{display:block;line-height:1.45;margin-top:5px}.pme-data-summary .pme-comp-row{margin:12px 0}.pme-comp-row h4{margin:0 0 6px}
-#pme-offline-status{margin:8px 0 14px;padding:10px 14px;border:1px solid #9bb8a9;border-radius:10px;background:#eff8f3;color:#154c3a;font-size:.9rem}
-#pme-offline-status[data-offline=true]{background:#fff5d8;color:#6b4300;border-color:#d9b862}
-@media(max-width:760px){html .cp .cp-hd.pc-hasmap{display:flex;flex-direction:column;align-items:stretch}html .cp .cp-hd.pc-hasmap>.pc-map{align-self:center;max-width:310px;margin:12px 0;order:3}html .cp .cp-hd.pc-hasmap>.d-kpis{order:4;width:100%}html .cp .cp-hd h2{max-width:none}html .pc-map svg{height:225px}.pme-data-summary .pme-comp-grid{grid-template-columns:1fr}.pme-data-summary .pme-comp-card{display:flex;align-items:center;justify-content:space-between;gap:8px}.pme-data-summary .pme-comp-card strong{white-space:nowrap}}
-@media print{html .pc-map,#pme-offline-status{display:none!important}}
-</style>
-</head><body><script>/* =====================================================================
+/* Atualização pontual: mantém o grid, tipografia e identidade da página oficial. */
+.pc-map svg{aspect-ratio:1;overflow:hidden}
+.pc-map .uf,.pc-map .expl-mun,.pc-map .pc-municipio{vector-effect:non-scaling-stroke}
+.pc-map .pc-municipio{fill:none;stroke:#fff1ac;stroke-width:2.5px;stroke-linejoin:round}
+.pc-map .uf.on{fill:#d5ad42;stroke:#fff7db}
+.pc-map .expl-mun{fill:#21745a;stroke:#d0e8dc;stroke-width:.55px;cursor:pointer;stroke-linejoin:round}
+.pc-map .expl-mun.on{fill:#d5ad42;stroke:#fff;stroke-width:1.5px}
+.pc-map .uf[data-uf],.pc-map[data-mode="mun"] svg{cursor:pointer}
+.pc-map button{font:inherit;cursor:pointer}
+.pc-map .map-open{width:100%;padding:5px 4px;min-height:34px;border:1px solid #d6e4da;border-radius:8px;background:transparent;color:white;font-size:.75rem;line-height:1.2;margin-top:5px}
+.pc-map .map-open:hover,.pc-map .map-open:focus-visible{background:#fff2ad;color:#063a2b}
+.pc-map .map-open:focus-visible,.pme-explorer button:focus-visible{outline:3px solid #d7ad44;outline-offset:2px}
+.pme-explorer{max-width:min(94vw,720px);width:720px;max-height:94dvh;overflow:auto;border:0;border-radius:18px;padding:18px;background:var(--surface,#fff);color:var(--ink,#142b23);box-shadow:0 18px 70px #0005}
+.pme-explorer::backdrop{background:#063a2bb3}
+.pme-explorer header{display:flex;justify-content:space-between;align-items:center;gap:12px}.pme-explorer h2{margin:0;font-size:1.15rem}
+.pme-explorer button,.pme-explorer select{min-height:44px;font:inherit}.pme-explorer [data-go]{border:0;border-radius:10px;padding:10px 18px;background:#07503e;color:white;font-weight:700}.pme-explorer [data-go]:disabled{opacity:.45;cursor:not-allowed}
+.pme-explorer .pc-map{max-width:none;width:100%;background:#07503e;border-radius:12px;padding:8px;margin:12px 0;box-sizing:border-box}
+.pme-explorer .pc-map svg{height:min(48dvh,340px);width:100%;aspect-ratio:auto}
+.pme-explorer .pc-map figcaption{display:block;color:white;font-size:.85rem}
+.pme-explorer .pc-map .uf:hover,.pme-explorer .pc-map .expl-mun:hover{fill:#f0d27d;stroke:#fff}
+.pme-explorer .map-choices{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.pme-explorer .map-choices button{border:1px solid var(--brand,#07503e);border-radius:8px;background:var(--surface,#fff);color:var(--ink,#163e31);padding:6px 12px}
+.pme-explorer .map-choices button[aria-pressed=true]{background:#07503e;color:#fff}.pme-explorer .map-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pme-explorer .map-fields label{display:grid;font-size:.85rem;gap:4px}.pme-explorer .map-fields select{width:100%;min-width:0}
+.pme-data-summary{border:1px solid var(--line,#d3e2da);border-radius:12px;margin:10px 0;background:var(--surface,#fff);color:var(--ink,#153c31)}
+.pme-data-summary summary{padding:12px 14px;font-weight:700;cursor:pointer;min-height:44px;box-sizing:border-box}.pme-data-summary .pme-chart-content{padding:0 14px 14px}.pme-data-summary h4{font-size:.95rem;margin:14px 0 5px}
+.pme-chart-line{display:grid;grid-template-columns:minmax(82px,25%) 1fr 48px;align-items:center;gap:8px;margin:5px 0;font-size:.8rem}.pme-chart-line strong{text-align:right;font-variant-numeric:tabular-nums}.pme-chart-track{height:9px;border-radius:8px;background:#dce8e1;overflow:hidden}.pme-chart-track i{display:block;height:100%;background:#08704e;border-radius:8px}.pme-chart-line:nth-of-type(2) i{background:#579b78}.pme-chart-line:nth-of-type(3) i{background:#74857d}
+.pme-data-summary small{display:block;line-height:1.4;font-size:.76rem;margin-top:12px}
+#pme-offline-status{margin:6px 0;color:var(--ink-2,#154c3a);font-size:.81rem}#pme-offline-status[data-offline=true]{padding:8px;background:#fff5d8;color:#6b4300;border-radius:8px}
+@media(max-width:760px){.pc-map .map-open{min-height:44px;font-size:.7rem}.pme-explorer{padding:12px}.pme-explorer .map-fields{grid-template-columns:1fr}.pme-explorer .map-fields label{font-size:.8rem}.pme-explorer .pc-map svg{height:min(45dvh,300px)}}
+@media(prefers-reduced-motion:reduce){.pme-explorer *{scroll-behavior:auto!important;transition:none!important}}
+@media print{.pme-explorer,.pc-map .map-open,#pme-offline-status{display:none!important}}
+
+.pme-explorer .pc-map svg{touch-action:manipulation}.pme-explorer .pc-map .uf,.pme-explorer .pc-map .expl-mun{transition:fill .12s ease}html.a11y-ac .pme-explorer{background:#000;color:#fff;border:2px solid #fff}html.a11y-ac .pme-explorer .map-choices button{background:#000;color:#fff;border-color:#fff}html.a11y-ac .pme-explorer .map-choices button[aria-pressed=true]{background:#FFE14D;color:#000}html.a11y-ac .pme-explorer .pc-map{background:#000;border:1px solid #fff}html.a11y-ac .pme-chart-track{background:#333}html.a11y-ac .pme-chart-track i{background:#FFE14D}html.a11y-rm .pme-explorer *{transition:none!important}html.mo-lite .pme-explorer *{transition:none!important}
+</style></head><body><script>/* =====================================================================
    Barra de acessibilidade – Consulta Pública do PME 2027–2037
    A S Silva Consultoria · WCAG 2.2 AA e eMAG 3.1
 
@@ -2376,7 +2386,7 @@ const cpLinkUrl=cod=>APP_URL0+'?m='+cod;
 
 /* período e situação (aba Config) */
 cpCfgCarregar=async function(cod){if(S.cpCfgCarr===cod)return;S.cpCfgCarr=cod;let r;
-  try{if(navigator.onLine===false)throw new Error('Sem conexão');const g=await api('config',cod);const cfg=g&&g.inicio?g:{...CP_CRONO};if(g&&g.inicio)cpLS('cpub-cfg-cache:'+cod,cfg);r={cod,ed:false,cfg}}catch(e){const cached=cpLS('cpub-cfg-cache:'+cod);r={cod,ed:false,cfg:cached||{...CP_CRONO},offlineCache:true,erro:cpMsg(e)}}
+  try{const g=await api('config',cod);r={cod,ed:false,cfg:g&&g.inicio?g:{...CP_CRONO}}}catch(e){r={cod,ed:false,cfg:{...CP_CRONO},erro:cpMsg(e)}}
   S.cpCfgCarr=null;S.cpCfg=r;if(S.cur===cod)render()};
 /* devolutiva pública (aba Analise) */
 cpAnaCarregar=async function(cod){if(S.cpAnaCarr===cod)return;S.cpAnaCarr=cod;let r;
@@ -2397,11 +2407,11 @@ async function cpBuscarProt(cod,q){if(!q)return;S.cpProtCarr=q;render();
 /* envio: o protocolo vem do servidor */
 const cpChave=()=>Array.from(crypto.getRandomValues(new Uint8Array(16))).map(b=>b.toString(16).padStart(2,'0')).join('');
 cpEnviar=async function(cod){const P=cpSt(cod);if(P.enviando)return;const C=cpCfg(cod);if(C&&cpSitu(C.cfg)!=='ab'){toast('A consulta não está aberta para novas contribuições.');render();return}
-  P.enviando=true;P.erro='';P.prot='—';P.envChave=P.envChave||cpChave();cpRascSalvar(cod,true);render();const d=new Date(),doc=cpMontar(cod,P,d),chave=P.envChave,c=npCtx(cod);delete doc.protocolo;
+  P.enviando=true;P.erro='';P.prot='—';render();const d=new Date(),doc=cpMontar(cod,P,d),chave=cpChave(),c=npCtx(cod);delete doc.protocolo;
   const envio={...doc,ibge:cod,uf:c.U[1],municipio:c.nome,subsegmento:P.perfil==='gp'?(CP_GP[P.sub]||''):'',n_objetivos:(doc.objetivos||[]).length,chave};
   try{const r=await api('salvarResposta',envio);if(!r||!r.ok||!r.protocolo)throw new Error((r&&r.erro)||'resposta inválida');
     doc.protocolo=r.protocolo;if(r.criado)doc.criado=r.criado;P.prot=r.protocolo;P.quando=doc.criado;P.docEnviado={...doc,semResposta:cpObjs(P).filter(n=>!(doc.objetivos||[]).some(o=>o.n===n))};
-    const m=cpMeus(cod).filter(x=>x.protocolo!==doc.protocolo);m.push({protocolo:doc.protocolo,criado:doc.criado,props:cpProps(doc),chave});cpLS(cpMeusKey(cod),m);
+    const m=cpMeus(cod);m.push({protocolo:doc.protocolo,criado:doc.criado,props:cpProps(doc),chave});cpLS(cpMeusKey(cod),m);
     try{localStorage.removeItem(cpRascKey(cod))}catch(e){}P.salvo='db';P.et='ok'}
   catch(e){P.prot=null;P.erro=`${cpMsg(e)}. Suas respostas estão salvas neste aparelho. Toque em Enviar minha contribuição para tentar de novo.`;cpRascSalvar(cod,true)}
   P.enviando=false;render();const v=document.querySelector('.cp');if(v)v.scrollIntoView({block:'start'})};
@@ -3409,7 +3419,7 @@ try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!/^cpu
 /* os dados pessoais ficam só na sessão da aba (somem ao fechar); o rascunho persistente não os guarda */
 const SS={get(k){try{return JSON.parse(sessionStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
 const pessKey=cod=>'pc-pess:'+cod;
-if(typeof cpRascSalvar==='function'){cpRascSalvar=function(cod,agora){clearTimeout(CP_RT);const go=()=>{const P=S.cp&&S.cp[cod];if(!P||P.et==='ok'){SS.del(pessKey(cod));return}const {enviando,...x}=P;const pe={};PESSOAIS.forEach(p=>{if(x[p])pe[p]=x[p];delete x[p]});SS.set(pessKey(cod),pe);try{localStorage.setItem(cpRascKey(cod),JSON.stringify({...x,salvoEm:new Date().toISOString()}));}catch(e){}};go()}}
+if(typeof cpRascSalvar==='function'){cpRascSalvar=function(cod,agora){clearTimeout(CP_RT);const go=()=>{const P=S.cp&&S.cp[cod];if(!P||P.et==='ok'){SS.del(pessKey(cod));return}const {enviando,...x}=P;const pe={};PESSOAIS.forEach(p=>{if(x[p])pe[p]=x[p];delete x[p]});SS.set(pessKey(cod),pe);cpLS(cpRascKey(cod),{...x,salvoEm:new Date().toISOString()})};if(agora)go();else CP_RT=setTimeout(go,220)}}
 const RESTAURADO={};
 if(typeof cpSt==='function'){const st0=cpSt;cpSt=function(cod){const novo=!(S.cp&&S.cp[cod]);const P=st0(cod);if(novo&&P){const pe=SS.get(pessKey(cod));if(pe&&P.salvoEm)PESSOAIS.forEach(p=>{if(pe[p]&&!P[p])P[p]=pe[p]});else if(P.salvoEm&&P.et&&P.et!=='intro')RESTAURADO[cod]=true}return P}}
 
@@ -3417,31 +3427,42 @@ if(typeof cpSt==='function'){const st0=cpSt;cpSt=function(cod){const novo=!(S.cp
 let GEO=null;const geo=()=>{if(GEO)return GEO;try{GEO=JSON.parse(document.getElementById('geo-pc').textContent)}catch(e){GEO={vb:[0,0,383,396],uf:{},c:{}}}return GEO};
 let CUF=null;function centrosUF(){if(CUF)return CUF;const G=geo(),A={};for(const [c,p] of Object.entries(G.c||{})){const u=c.slice(0,2);const a=A[u]||(A[u]=[0,0,0]);a[0]+=p[0];a[1]+=p[1];a[2]++}CUF={};for(const u in A)CUF[u]=[A[u][0]/A[u][2],A[u][1]/A[u][2]];return CUF}
 const MAPC={};
-const PCMAPMODES=Object.create(null),PCLIMITS=Object.create(null);
-function mapa(cod,anim){
- const raw=JSON.parse(document.getElementById("geo-uf-v2").textContent),uf=cod?String(cod).slice(0,2):"",nm=cod?npCtx(cod).nome:"",sn=uf&&UF[uf]?UF[uf][0]:"",sig=uf&&UF[uf]?UF[uf][1]:"";
- const f=document.createElement("figure");f.className="pc-map"+(cod?"":" br");
- const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("role","img");svg.setAttribute("focusable","false");svg.setAttribute("aria-label",cod?`Mapa de ${nm}, ${sn}`:"Mapa do Brasil com as 27 unidades da Federação");
- const g=document.createElementNS(svg.namespaceURI,"g");svg.append(g);f.append(svg);
- const decode=t=>{let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;const d=String(t||"").split(";").filter(Boolean).map(r=>{const v=r.split(",").map(Number);let x=0,y=0;const p=[];for(let i=0;i+1<v.length;i+=2){x+=v[i];y+=v[i+1];const X=x*.95,Y=-y;minX=Math.min(minX,X);maxX=Math.max(maxX,X);minY=Math.min(minY,Y);maxY=Math.max(maxY,Y);p.push(`${i?"L":"M"}${X.toFixed(1)} ${Y}`)}return p.join("")+"Z"}).join("");return {d,b:[minX,minY,maxX-minX,maxY-minY]}};
- const pad=(b,factor=1.18,min=500)=>{const w=Math.max(min,b[2]*factor,b[3]*factor),h=w;return [b[0]+b[2]/2-w/2,b[1]+b[3]/2-h/2,w,h]};
- const add=(shape,cls)=>{const p=document.createElementNS(svg.namespaceURI,"path");p.setAttribute("d",shape.d);p.setAttribute("class",cls);p.setAttribute("fill-rule","evenodd");g.append(p);return p};
- const shapes=Object.fromEntries(Object.entries(raw).map(([k,v])=>[k,decode(v)]));const all=Object.values(shapes).map(x=>x.b),left=Math.min(...all.map(b=>b[0])),top=Math.min(...all.map(b=>b[1])),right=Math.max(...all.map(b=>b[0]+b[2])),bottom=Math.max(...all.map(b=>b[1]+b[3]));const base=pad([left,top,right-left,bottom-top],1.06),state=shapes[uf]?pad(shapes[uf].b,1.18):base;
- Object.keys(shapes).filter(k=>k!==uf).forEach(k=>add(shapes[k],"uf"));if(shapes[uf])add(shapes[uf],"uf on");
- const cap=document.createElement("figcaption");cap.textContent=cod?`${nm} – ${sig}`:"27 unidades da Federação";const detail=document.createElement("small");detail.textContent=cod?"Carregando limite territorial…":"";cap.append(detail);f.append(cap);
- let local=null,view=base.slice(),seq=0,selected=cod?"mun":"br";
- const buttons=[];const controls=document.createElement("div");controls.className="pc-maptools";controls.setAttribute("role","group");controls.setAttribute("aria-label","Ampliação do mapa");
- const draw=b=>{view=b;svg.setAttribute("viewBox",b.map(x=>x.toFixed(2)).join(" "))};
- const move=(dest,ms,done)=>{const id=++seq,from=view.slice();if(!ms||RM()||document.documentElement.classList.contains("no-motion")){draw(dest);if(done)done();return}let t0;const step=t=>{if(seq!==id||!f.isConnected)return;t0??=t;const p=Math.min(1,(t-t0)/ms),q=p*p*(3-2*p);draw(from.map((v,i)=>v+(dest[i]-v)*q));if(p<1)requestAnimationFrame(step);else if(done)done()};requestAnimationFrame(step)};
- const select=(mode,ms=350)=>{selected=mode;if(cod)PCMAPMODES[cod]=mode;buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mapMode===mode)));move(mode==="mun"&&local?local:mode==="br"?base:state,ms)};
- if(cod){for(const [mode,label] of [["br","Brasil"],["uf",sig==="DF"?"Distrito Federal":"Estado"],["mun",sig==="DF"?"Brasília":"Município"]]){const b=document.createElement("button");b.type="button";b.textContent=label;b.dataset.mapMode=mode;b.setAttribute("aria-pressed","false");if(mode==="mun")b.disabled=true;b.addEventListener("click",()=>select(mode));controls.append(b);buttons.push(b)}f.append(controls)}
- draw(base);if(!cod)return f;selected=PCMAPMODES[cod]||"mun";buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mapMode===selected)));
- requestAnimationFrame(()=>{if(!f.isConnected)return;if(selected==="br")draw(base);else move(state,anim?500:0)});
- if(!PCLIMITS[uf])PCLIMITS[uf]=fetch(`./geo/${uf}.json`,{credentials:"omit"}).then(r=>{if(!r.ok)throw Error("mapa indisponível");return r.json()}).catch(()=>{delete PCLIMITS[uf];return null});
- PCLIMITS[uf].then(d=>{if(!f.isConnected)return;const rawMun=d&&d[cod];if(!rawMun){detail.textContent="Limite municipal não disponível; mapa do estado.";if(selected==="mun")select("uf",0);return}
- const shape=decode(rawMun);if(!shape.d||!shape.b.every(Number.isFinite)){detail.textContent="Limite municipal não disponível.";return}add(shape,"pc-municipio");local=pad(shape.b,1.5,300);detail.textContent=uf==="53"?"Limite territorial do Distrito Federal":"Limite territorial do município";svg.setAttribute("aria-label",`${nm} – ${sig}, limite territorial destacado em branco e dourado`);buttons.find(b=>b.dataset.mapMode==="mun").disabled=false;if(selected==="mun")select("mun",anim?650:280)});
- return f;
+// Geometria decodificada uma única vez; divisas municipais carregadas apenas por UF.
+const PCGEO={states:null,base:null,municipal:new Map()};
+const pcDecode=t=>{let a=Infinity,b=Infinity,c=-Infinity,d=-Infinity;const path=String(t||"").split(";").filter(Boolean).map(r=>{let x=0,y=0;const v=r.split(",").map(Number),q=[];for(let i=0;i+1<v.length;i+=2){x+=v[i];y+=v[i+1];const X=x*.95,Y=-y;a=Math.min(a,X);b=Math.min(b,Y);c=Math.max(c,X);d=Math.max(d,Y);q.push((i?"L":"M")+X.toFixed(1)+" "+Y)}return q.join("")+"Z"}).join("");return {d:path,b:[a,b,c-a,d-b]}};
+const pcPad=(b,f=1.18,min=300)=>{const w=Math.max(min,b[2]*f,b[3]*f);return [b[0]+b[2]/2-w/2,b[1]+b[3]/2-w/2,w,w]};
+function pcGeo(){if(!PCGEO.states){PCGEO.states=Object.fromEntries(Object.entries(JSON.parse(document.getElementById("geo-uf-v2").textContent)).map(([k,v])=>[k,pcDecode(v)]));const a=Object.values(PCGEO.states).map(v=>v.b),l=Math.min(...a.map(b=>b[0])),t=Math.min(...a.map(b=>b[1])),r=Math.max(...a.map(b=>b[0]+b[2])),u=Math.max(...a.map(b=>b[1]+b[3]));PCGEO.base=pcPad([l,t,r-l,u-t],1.05)}return PCGEO.states}
+function pcGeoUF(uf){if(!PCGEO.municipal.has(uf)){PCGEO.municipal.set(uf,fetch("./geo/"+uf+".json",{credentials:"omit"}).then(r=>{if(!r.ok)throw Error("mapa indisponível");return r.json()}).then(raw=>({raw,decoded:new Map()})).catch(()=>{PCGEO.municipal.delete(uf);return null}))}return PCGEO.municipal.get(uf)}
+function pcShape(data,cod){if(!data||!data.raw[cod])return null;if(!data.decoded.has(cod))data.decoded.set(cod,pcDecode(data.raw[cod]));return data.decoded.get(cod)}
+function pcSvg(){const x=document.createElementNS("http://www.w3.org/2000/svg","svg");x.setAttribute("role","img");x.setAttribute("focusable","false");return x}
+function pcPath(svg,shape,cls,id,title){const p=document.createElementNS(svg.namespaceURI,"path");p.setAttribute("d",shape.d);p.setAttribute("class",cls);p.setAttribute("fill-rule","evenodd");if(id)p.dataset[id.length===2?"uf":"mun"]=id;if(title){const t=document.createElementNS(svg.namespaceURI,"title");t.textContent=title;p.append(t)}svg.append(p);return p}
+function pcName(c){return S.muns.get(c)?.nome||c}
+function pcView(svg,b){svg.setAttribute("viewBox",b.join(" "))}
+function pcExplore(cod,initialUf){
+ const old=document.querySelector(".pme-explorer");if(old){old.close();old.remove()}
+ const d=document.createElement("dialog");d.className="pme-explorer";d.setAttribute("aria-labelledby","pc-expl-title");d.innerHTML='<header><h2 id="pc-expl-title">Explore o mapa</h2><button type="button" class="bts" data-close>Fechar</button></header><div class="map-choices" aria-label="Nível do mapa"><button type="button" data-level="br">Brasil</button><button type="button" data-level="uf">Estado</button><button type="button" data-level="mun">Município</button></div><div class="map-fields"><label>Estado<select data-uf><option value="">Escolha o estado</option></select></label><label>Município<select data-mun disabled><option value="">Escolha primeiro o estado</option></select></label></div><figure class="pc-map"><figcaption aria-live="polite"></figcaption></figure><button class="bt" type="button" data-go disabled>Abrir consulta</button>';
+ document.body.append(d);const figure=d.querySelector("figure"),svg=pcSvg(),cap=figure.querySelector("figcaption"),ufSel=d.querySelector("select[data-uf]"),munSel=d.querySelector("select[data-mun]"),go=d.querySelector("[data-go]");figure.prepend(svg);
+ const states=pcGeo();let uf=initialUf||cod?.slice(0,2)||"",mun=(cod&&cod.slice(0,2)===uf)?cod:"",mode=uf?"uf":"br",seq=0;
+ for(const [k,v] of Object.entries(UF).sort((a,b)=>a[1][0].localeCompare(b[1][0],"pt-BR")))ufSel.add(new Option(v[0],k));
+ let priorUF=null;function fields(){ufSel.value=uf;if(priorUF!==uf){priorUF=uf;munSel.replaceChildren(new Option(uf?"Escolha o município":"Escolha primeiro o estado",""));if(uf){const entries=[...S.muns].filter(([k])=>k.slice(0,2)===uf).sort((a,b)=>a[1].nome.localeCompare(b[1].nome,"pt-BR"));for(const [k,v] of entries)munSel.add(new Option(v.nome,k))}}munSel.disabled=!uf;munSel.value=mun;go.disabled=!mun;for(const b of d.querySelectorAll("[data-level]")){b.disabled=b.dataset.level==="uf"&&!uf||b.dataset.level==="mun"&&!mun;b.setAttribute("aria-pressed",String(b.dataset.level===mode))}}
+ async function draw(){const token=++seq;fields();svg.replaceChildren();figure.dataset.mode=mode;
+ if(mode==="br"){for(const [k,v] of Object.entries(states))pcPath(svg,v,"uf"+(k===uf?" on":""),k,UF[k]?.[0]);pcView(svg,PCGEO.base);cap.textContent="Toque em um estado para ampliar";svg.setAttribute("aria-label","Mapa do Brasil: escolha um estado");return}
+ if(!uf||!states[uf]){mode="br";return draw()}
+ pcView(svg,pcPad(states[uf].b,1.12));pcPath(svg,states[uf],"uf on",null);cap.textContent="Carregando municípios de "+UF[uf][0]+"…";const data=await pcGeoUF(uf);if(token!==seq||!d.isConnected)return;
+ if(!data){cap.textContent="Mapa indisponível. Use os seletores acima.";return}
+ if(mode==="mun"&&mun){const shape=pcShape(data,mun);if(shape){svg.replaceChildren();pcPath(svg,shape,"pc-municipio",null);pcView(svg,pcPad(shape.b,1.28));cap.textContent=pcName(mun)+" – "+UF[uf][1];svg.setAttribute("aria-label","Contorno de "+pcName(mun));return}}
+ svg.replaceChildren();for(const k of Object.keys(data.raw)){const shape=pcShape(data,k);if(shape)pcPath(svg,shape,"expl-mun"+(k===mun?" on":""),k,pcName(k))}
+ cap.textContent=UF[uf][0]+" – toque em um município para ampliar";svg.setAttribute("aria-label","Mapa dos municípios de "+UF[uf][0]);}
+ function openMun(){if(!mun)return;const target=mun;d.close();if(S.cur&&S.cur!==target)cpRascSalvar(S.cur,true);escolher(target);S.cpVer="part";render();window.scrollTo(0,0)}
+ svg.addEventListener("click",e=>{const p=e.target.closest("path");if(mode==="br"&&p?.dataset.uf){uf=p.dataset.uf;mun=cod?.slice(0,2)===uf?cod:"";mode="uf";draw()}else if(mode==="uf"&&p?.dataset.mun){mun=p.dataset.mun;mode="mun";draw()}});
+ ufSel.addEventListener("change",()=>{uf=ufSel.value;mun="";mode=uf?"uf":"br";draw()});munSel.addEventListener("change",()=>{mun=munSel.value;mode=mun?"mun":"uf";draw()});
+ d.querySelector(".map-choices").addEventListener("click",e=>{if(e.target.dataset.level){mode=e.target.dataset.level;draw()}});
+ go.addEventListener("click",openMun);d.querySelector("[data-close]").addEventListener("click",()=>d.close());d.addEventListener("close",()=>{seq++;d.remove()});d.showModal();draw();
 }
+function mapa(cod,anim){const states=pcGeo(),uf=cod?String(cod).slice(0,2):"",f=document.createElement("figure");f.className="pc-map"+(cod?"":" br")+(anim&&!RM()?" anim":"");const svg=pcSvg(),cap=document.createElement("figcaption"),btn=document.createElement("button");btn.type="button";btn.className="map-open";btn.textContent="Explorar mapa";btn.setAttribute("aria-label","Explorar mapa do Brasil, estados e municípios");f.append(svg,cap,btn);
+ const base=()=>{svg.replaceChildren();for(const [k,v] of Object.entries(states))pcPath(svg,v,"uf"+(k===uf?" on":""),k,UF[k]?.[0]);pcView(svg,PCGEO.base);svg.setAttribute("aria-label","Mapa do Brasil")};base();cap.textContent=cod?pcName(cod)+" – "+UF[uf]?.[1]:"27 unidades da Federação";
+ if(cod){pcGeoUF(uf).then(data=>{if(!f.isConnected)return;const shape=pcShape(data,cod);if(!shape)return;svg.replaceChildren();pcPath(svg,shape,"pc-municipio",null);pcView(svg,pcPad(shape.b,1.25));f.dataset.mode="mun";svg.setAttribute("aria-label","Contorno territorial de "+pcName(cod))})}
+ btn.addEventListener("click",()=>pcExplore(cod,""));svg.addEventListener("click",e=>pcExplore(cod,e.target.closest("path")?.dataset.uf||uf));return f}
 function selos(){const u=document.createElement('ul');u.className='pc-seals';u.setAttribute('aria-label','Referências da consulta');
   u.innerHTML='<li class="pc-seal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Alinhado ao PNE 2026–2036</b><span>Lei nº 15.388/2026</span></span></li>'+
    '<li class="pc-seal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19a5 5 0 0 1 10 0M11 19a5 5 0 0 1 10 0"/></svg></span><span><b>Participação social</b><span>conforme as conferências de educação (CONAE/FNE)</span></span></li>';return u}
@@ -3509,8 +3530,8 @@ if(typeof cpEnviar==='function'){const e0=cpEnviar;cpEnviar=async function(cod){
   await e0(cod);setTimeout(()=>{const Q=cpSt(cod);if(Q.et==='ok'){delete Q.pcPede;SS.del(pessKey(cod));cpFocar('.cp-ok h3');dizer('Contribuição enviada. Protocolo '+Q.prot+'.')}else cpFocar('.cp-res .cp-err')},30)}}
 document.addEventListener('input',e=>{const t=e.target;if(!t||!t.dataset||!S.cur)return;
   if(t.dataset.pcwa==='1'){const P=cpSt(S.cur);const d=waDig(t.value);P.whatsapp=d;const m=waMask(d);if(t.value!==m){t.value=m;try{t.setSelectionRange(m.length,m.length)}catch(x){}}
-    const er=document.getElementById('pc-wa-e'),inv=d.length===11&&!waOk(d);t.setAttribute('aria-invalid',String(inv));if(er)er.textContent=inv?WA_ERR:'';if(P.et==='id')cpBotaoId(P);else ariaDis();cpRascSalvar(S.cur,true)}
-  if(t.dataset.cpf==='email'){const P=cpSt(S.cur);P.email=t.value;cpRascSalvar(S.cur,true);const er=document.getElementById('cp-email-err');const bad=!!(t.value.trim()&&!emOk(t.value)&&/@.*\./.test(t.value));if(er)er.textContent=bad?'Confira o e-mail. Exemplo: nome@dominio.com.br':'';t.setAttribute('aria-invalid',String(bad));cpBotaoId(P)}
+    const er=document.getElementById('pc-wa-e'),inv=d.length===11&&!waOk(d);t.setAttribute('aria-invalid',String(inv));if(er)er.textContent=inv?WA_ERR:'';if(P.et==='id')cpBotaoId(P);else ariaDis()}
+  if(t.dataset.cpf==='email'){const P=cpSt(S.cur);P.email=t.value;const er=document.getElementById('cp-email-err');const bad=!!(t.value.trim()&&!emOk(t.value)&&/@.*\./.test(t.value));if(er)er.textContent=bad?'Confira o e-mail. Exemplo: nome@dominio.com.br':'';t.setAttribute('aria-invalid',String(bad));cpBotaoId(P)}
   if(t.id==='ini-q'||t.dataset.cpm==='q'){setTimeout(()=>{const u=document.getElementById(t.id==='ini-q'?'ini-res':'cp-m-res');if(!u)return;const n=u.querySelectorAll('button').length;const msg=t.value.trim()?(n?`${n} ${n===1?'município encontrado':'municípios encontrados'}`:'Nenhum município encontrado'):'';const c=document.getElementById('ini-cnt');if(c&&t.id==='ini-q')c.textContent=msg;dizer(msg)},350)}});
 document.addEventListener('blur',e=>{const t=e.target;if(!t||!t.dataset||!S.cur)return;
   if(t.dataset.pcwa==='1'){const d=waDig(t.value),er=document.getElementById('pc-wa-e');if(d&&!waOk(d)){t.setAttribute('aria-invalid','true');if(er)er.textContent=WA_ERR}}
@@ -3625,66 +3646,42 @@ window.__pc={mapa,waOk,waMask,emOk};
 })();
 </script>
 <script>
-(function setupPME(){
- const pendingHere=new Set();
- function saved(cod,P){try{const r=JSON.parse(localStorage.getItem(cpRascKey(cod))||"null");return !!r&&!!P&&r.et===P.et&&r.i===P.i&&["resp","alt","nova","perfil","sub","lgpd","envChave"].every(k=>JSON.stringify(r[k])===JSON.stringify(P[k]));}catch(e){return false}}
+(function pmeUpgrade(){
  function status(){
-  const v=document.getElementById("view"),cod=S.cur;if(!v||!cod)return;
-  const sec=v.querySelector("section.cp");if(!sec)return;
-  const P=S.cp&&S.cp[cod],C=S.cpCfg&&S.cpCfg.cod===cod?S.cpCfg:null,isOff=navigator.onLine===false,ok=saved(cod,P);
+  const sec=document.querySelector("#view section.cp"),cod=S.cur;if(!sec||!cod)return;
+  const P=S.cp&&S.cp[cod],off=navigator.onLine===false;let ok=false;
+  try{const r=JSON.parse(localStorage.getItem(cpRascKey(cod))||"null");ok=!!P&&!!r&&["et","i","resp","alt","nova","perfil","sub","lgpd"].every(k=>JSON.stringify(r[k])===JSON.stringify(P[k]));}catch(e){}
   let x=sec.querySelector("#pme-offline-status");if(!x){x=document.createElement("p");x.id="pme-offline-status";x.setAttribute("role","status");const anchor=sec.querySelector(".cp-mod");if(anchor)anchor.after(x);else sec.prepend(x)}
-  x.dataset.offline=String(isOff);
-  let t;
-  if(P&&P.et==="ok"&&P.prot&&P.prot!=="—")t="Contribuição recebida pelo servidor. Protocolo: "+P.prot+".";
-  else if(isOff)t=ok?(P.envPendente?"Sem internet — respostas salvas neste aparelho; envio aguardando conexão.":"Sem internet — respostas salvas neste aparelho. Envie quando a conexão voltar."):"Sem internet — salvamento local ainda não confirmado. Mantenha esta página aberta.";
-  else if(P&&P.envPendente)t=ok?"Respostas salvas. Envio pendente — confira os dados e envie quando possível.":"Envio pendente; salvamento local não confirmado.";
-  else if(P&&P.et!=="intro")t=ok?"Respostas salvas neste dispositivo.":"Salvamento local não confirmado. Mantenha esta página aberta.";
-  else t="Você pode responder e continuar depois neste mesmo dispositivo.";
-  if(C&&C.offlineCache&&(!P||P.et!=="ok"))t+=" Período de consulta ainda não confirmado pelo servidor.";
-  if(x.textContent!==t)x.textContent=t;
+  x.dataset.offline=String(off);
+  const msg=P&&P.et==="ok"?"":off?(ok?"Sem internet — respostas salvas neste aparelho. Envie quando a conexão voltar.":"Sem internet — salvamento ainda não confirmado. Mantenha esta página aberta."):(P&&P.et!=="intro")?(ok?"Respostas salvas neste aparelho.":"Salvamento local ainda não confirmado."):"Você pode responder e continuar depois neste mesmo dispositivo.";
+  if(x.textContent!==msg)x.textContent=msg;x.hidden=!msg;
  }
  function overview(){
   const cod=S.cur,sec=document.querySelector("#view section.cp");if(!cod||!sec)return;
   const P=cpSt(cod),hd=sec.querySelector(".cp-hd"),isDF=cod==="5300108";
-  if(isDF&&hd){const h=hd.querySelector("h2");if(h)h.textContent="Distrito Federal – Brasília";if(!hd.querySelector(".pme-df-note")){const p=document.createElement("p");p.className="pme-df-note";p.textContent="O Distrito Federal não possui rede municipal de ensino.";hd.append(p)}}
-  if(S.cpVer==="dev"||(!isDF&&!["intro","diag"].includes(P.et)))return;
+  if(isDF&&hd){if(!hd.querySelector(".pme-df-note")){const p=document.createElement("p");p.className="pme-df-note";p.textContent="O Distrito Federal não possui rede municipal de ensino.";hd.append(p)}}
+  if(S.cpVer==="dev"||!["intro","diag"].includes(P.et))return;
   if(sec.querySelector(".pme-data-summary"))return;
   const uf=cod.slice(0,2),A=DADOS.AG||{},br=A.BR||{},u=A[uf]||{};
   const fmt=(v,pct)=>v==null||!Number.isFinite(Number(v))?"Sem dado":Number(v).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+(pct?"%":"");
-  const box=document.createElement("section");box.className="pme-data-summary";box.setAttribute("aria-label","Comparação educacional");
-  const h=document.createElement("h3");h.textContent="Município, estado e Brasil";box.append(h);
-  const note=document.createElement("p");note.textContent=isDF?"Brasília integra o Distrito Federal; não há rede municipal. O plano aplicável é o Plano Distrital de Educação (PDE), não um PME.":"Conheça os indicadores de 2025 antes de contribuir. As médias abaixo são calculadas sobre redes municipais com dados disponíveis.";box.append(note);
-  const rows=[["IDEB – anos iniciais","IDEB_AI","mai",false],["IDEB – anos finais","IDEB_AF","maf",false],["Crianças alfabetizadas (ICA)","ICA","mica",true]];
-  for(const [label,key,ag,pct] of rows){const row=document.createElement("div");row.className="pme-comp-row";const title=document.createElement("h4");title.textContent=label+" · 2025";row.append(title);const grid=document.createElement("div");grid.className="pme-comp-grid";const vals=[[isDF?"Rede municipal (não se aplica)":"Município",isDF?null:vK(cod,key,"TOTAL",2025)],["Média das redes municipais do estado",isDF?null:u[ag]],["Média das redes municipais do Brasil",br[ag]]];for(const [l,val] of vals){const card=document.createElement("div");card.className="pme-comp-card";const c=document.createElement("span");c.textContent=l;const strong=document.createElement("strong");strong.textContent=isDF&&l!=="Média das redes municipais do Brasil"?"Não se aplica":fmt(val,pct);card.append(c,strong);grid.append(card)}row.append(grid);box.append(row)}
-  const small=document.createElement("small");small.textContent="Fonte: base educacional incorporada ao painel – Inep/MEC, 2025. As médias municipais não representam o indicador oficial agregado do estado ou Brasil. Indicadores ausentes não são convertidos em zero. A meta nacional e a meta municipal, quando definida, aparecem por objetivo.";box.append(small);
+  const box=document.createElement("details");box.className="pme-data-summary";
+  const summary=document.createElement("summary");summary.textContent="Comparar indicadores: município, estado e Brasil";box.append(summary);
+  let drawn=false;box.addEventListener("toggle",()=>{if(!box.open||drawn)return;drawn=true;
+   const content=document.createElement("div");content.className="pme-chart-content";
+   const rows=[["IDEB – anos iniciais","IDEB_AI","mai",false],["IDEB – anos finais","IDEB_AF","maf",false],["Crianças alfabetizadas (ICA)","ICA","mica",true]];
+   for(const [label,key,ag,pct] of rows){const row=document.createElement("section"),title=document.createElement("h4");title.textContent=label+" · 2025";row.append(title);const vals=[[isDF?"Rede municipal":"Município",isDF?null:vK(cod,key,"TOTAL",2025)],[UF[uf]?.[1]+" (média)",isDF?null:u[ag]],["Brasil (média)",br[ag]]];for(const [l,val] of vals){const line=document.createElement("div");line.className="pme-chart-line";const t=document.createElement("span");t.textContent=l;const track=document.createElement("span");track.className="pme-chart-track";track.setAttribute("aria-hidden","true");if(val!=null&&Number.isFinite(Number(val))){const i=document.createElement("i");i.style.width=Math.max(0,Math.min(100,Number(val)/(pct?100:10)*100))+"%";track.append(i)}const strong=document.createElement("strong");strong.textContent=fmt(val,pct);line.append(t,track,strong);row.append(line)}content.append(row)}
+   const small=document.createElement("small");small.textContent="Fonte: base do painel (Inep/MEC, 2025). Estado e Brasil: médias das redes municipais com dados, não indicadores oficiais agregados. Escalas: IDEB de 0 a 10; alfabetização de 0 a 100%. Metas disponíveis por objetivo.";content.append(small);box.append(content);
+  });
   const anchor=sec.querySelector("#pme-offline-status")||sec.querySelector(".cp-mod");if(anchor)anchor.after(box);else sec.prepend(box);
-  if(isDF){let b=sec.querySelector(".cp-intro");if(b){const p=document.createElement("p");p.className="nota";p.textContent="A consulta do PME não se aplica ao DF; consulte as orientações do Distrito Federal sobre o PDE ou selecione outro município.";b.replaceChildren(p)}}
+
  }
- const oldSave=cpRascSalvar;cpRascSalvar=function(cod){oldSave(cod,true);status()};
- const oldRender=render;render=function(){oldRender();status();overview()};
- const oldSend=cpEnviar;cpEnviar=async function(cod){
-  const P=cpSt(cod);if(cod==="5300108"){toast("O Distrito Federal possui Plano Distrital de Educação.");return}
-  if(P.enviando||P.et!=="resumo")return;
-  if(navigator.onLine===false){
-   if(!window.__pc?.waOk(P.whatsapp)){toast("Informe seu contato antes de enviar.");return}
-   P.envPendente=true;P.envChave=P.envChave||cpChave();pendingHere.add(cod);cpRascSalvar(cod,true);P.erro="Sem conexão. O envio ainda não aconteceu; será tentado quando a internet voltar nesta aba.";render();return;
-  }
-  // A configuração deve ser consultada novamente se a tela recuperou uma cópia offline.
-  if(!S.cpCfg||S.cpCfg.cod!==cod||S.cpCfg.offlineCache){
-    await cpCfgCarregar(cod);
-    if(!S.cpCfg||S.cpCfg.cod!==cod||S.cpCfg.offlineCache){P.erro="Aguardando confirmação do período pelo servidor. Suas respostas não foram enviadas.";cpRascSalvar(cod,true);render();return}
-  }
-  pendingHere.delete(cod);P.envPendente=false;cpRascSalvar(cod,true);
-  await oldSend(cod);
- };
- window.addEventListener("offline",status);
- window.addEventListener("online",async()=>{status();const cod=S.cur;if(!cod)return;
-  if(S.cpCfg&&S.cpCfg.cod===cod&&S.cpCfg.offlineCache){await cpCfgCarregar(cod);}
-  const P=cpSt(cod);if(pendingHere.has(cod)&&P.envPendente&&P.et==="resumo"&&window.__pc?.waOk(P.whatsapp)&&S.cur===cod){pendingHere.delete(cod);await cpEnviar(cod)}
-  else status();
- });
- window.addEventListener("pagehide",()=>{if(S.cur)oldSave(S.cur,true)});
- document.addEventListener("visibilitychange",()=>{if(document.hidden&&S.cur)oldSave(S.cur,true)});
+
+ const save0=cpRascSalvar;let stTimer;
+ cpRascSalvar=function(cod,agora){save0(cod,agora);clearTimeout(stTimer);if(agora)status();else stTimer=setTimeout(status,300)};
+ const render0=render;render=function(){render0();status();overview()};
+ const send0=cpEnviar;cpEnviar=async function(cod){if(String(cod)==="5300108"){toast("O Distrito Federal possui Plano Distrital de Educação.");return}if(navigator.onLine===false){cpRascSalvar(cod,true);const P=cpSt(cod);P.erro="Sem conexão. Suas respostas foram mantidas neste aparelho, mas ainda não foram enviadas. Tente novamente quando a internet voltar.";render();return}return send0(cod)};
+ const persist=()=>{if(S.cur&&S.cp&&S.cp[S.cur]&&S.cp[S.cur].et!=="ok")save0(S.cur,true)};
+ window.addEventListener("offline",()=>{persist();status()});window.addEventListener("online",status);window.addEventListener("pagehide",persist);document.addEventListener("visibilitychange",()=>{if(document.hidden)persist()});
  window.addEventListener("load",()=>{status();overview();if("serviceWorker" in navigator&&window.isSecureContext)navigator.serviceWorker.register("./sw.js").catch(()=>{})});
 })();
 </script>
