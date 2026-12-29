@@ -3533,7 +3533,7 @@ function pcExplore(cod,initialUf){
 function mapa(cod,anim){const states=pcGeo(),uf=cod?String(cod).slice(0,2):"",f=document.createElement("figure");f.className="pc-map"+(cod?"":" br")+(anim&&!RM()?" anim":"");const svg=pcSvg(),cap=document.createElement("figcaption"),btn=document.createElement("button");btn.type="button";btn.className="map-open";btn.textContent="Explorar mapa";btn.setAttribute("aria-label","Explorar mapa do Brasil, estados e municípios");f.append(svg,cap,btn);
  const base=()=>{svg.replaceChildren();for(const [k,v] of Object.entries(states))pcPath(svg,v,"uf"+(k===uf?" on":""),k,UF[k]?.[0]);pcView(svg,PCGEO.base);svg.setAttribute("aria-label","Mapa do Brasil")};base();cap.textContent=cod?pcName(cod)+" – "+UF[uf]?.[1]:"27 unidades da Federação";
  if(cod){pcGeoUF(uf).then(data=>{if(!f.isConnected)return;const shape=pcShape(data,cod);if(!shape)return;svg.replaceChildren();pcPath(svg,shape,"pc-municipio",null);pcView(svg,pcPad(shape.b,1.25));f.dataset.mode="mun";svg.setAttribute("aria-label","Contorno territorial de "+pcName(cod))})}
- btn.addEventListener("click",()=>pcExplore(cod,""));svg.addEventListener("click",e=>pcExplore(cod,e.target.closest("path")?.dataset.uf||uf));return f}
+ btn.addEventListener("click",()=>pcExplore(cod,""));svg.addEventListener("click",e=>{const k=e.target.closest("path")?.dataset.uf;if(!cod&&k&&window.pmeCapaUF){window.pmeCapaUF(k,true);return}pcExplore(cod,k||uf)});return f}
 function selos(){const u=document.createElement('ul');u.className='pc-seals';u.setAttribute('aria-label','Referências da consulta');
   u.innerHTML='<li class="pc-seal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Alinhado ao PNE 2026–2036</b><span>Lei nº 15.388/2026</span></span></li>'+
    '<li class="pc-seal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19a5 5 0 0 1 10 0M11 19a5 5 0 0 1 10 0"/></svg></span><span><b>Participação social</b><span>conforme as conferências de educação (CONAE/FNE)</span></span></li>';return u}
@@ -3878,4 +3878,39 @@ function appCarregando(c){const n=(S.muns.get(c)||{}).nome||'',u=(UF[String(c).s
     if(!x||!S.muns.has(x[1])||S.cur===x[1])return;if(S.cur)try{cpRascSalvar(S.cur,true)}catch(e){}escolher(x[1]);S.cpVer='part';render();window.scrollTo(0,0)});
 })();
 </script><style>.pme-skel{display:grid;gap:12px;margin:18px 0}.pme-skel i{display:block;height:56px;border-radius:12px;background:linear-gradient(90deg,#eef3f1 0%,#e2ebe7 50%,#eef3f1 100%);background-size:200% 100%;animation:pmeSk 1.2s linear infinite}@keyframes pmeSk{to{background-position:-200% 0}}@media (prefers-reduced-motion:reduce){.pme-skel i{animation:none}}html.a11y-rm .pme-skel i{animation:none}</style>
-</body></html>
+<style>
+/* Capa: mapa grande, estado em destaque e animado */
+.cp-hd .pc-map svg .uf{transition:fill .35s ease,stroke .35s ease,opacity .35s ease}
+.cp-hd .pc-map svg .uf.on{fill:#C9A227!important;stroke:#FFF3C4!important;stroke-width:1.6px}
+.cp-hd .pc-map.pme-sel svg .uf:not(.on){opacity:.55}
+.cp-hd .pc-map svg .uf:hover{fill:#E9C565;cursor:pointer}
+.cp-hd .pc-map .pme-verbr{display:block;margin:6px auto 0;min-height:40px;padding:6px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:inherit;font-size:.85rem;cursor:pointer}.cp-hd .pc-map .pme-verbr[hidden]{display:none}
+.cp-hd .pc-map .pme-uflab{display:block;text-align:center;color:#FAEBC0;font-weight:700;font-size:1rem;margin-top:6px;min-height:1.4em}
+@keyframes pmeUfIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes pmeUfPop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:no-preference){html:not(.no-motion) .cp-hd .pc-map svg .uf{transform-box:fill-box;transform-origin:center;animation:pmeUfIn .5s cubic-bezier(.22,.8,.26,1) both;animation-delay:calc(var(--i,0)*25ms)}
+html:not(.no-motion) .cp-hd .pc-map svg .uf.on.pop{animation:pmeUfPop .6s cubic-bezier(.34,1.4,.5,1) both}}
+@media (max-width:760px){
+ .cp .cp-hd:has(.pc-map){display:flex!important;flex-direction:column}
+ .cp .cp-hd>.pc-map{order:-1;width:100%!important;max-width:100%!important;margin:0 0 14px!important;align-self:stretch}
+ .cp .cp-hd>.pc-map svg{width:100%!important;height:auto!important;max-height:62vw;aspect-ratio:1}
+}
+</style>
+<script>
+(function(){
+ function vb(svg){return svg.getAttribute('viewBox').split(/\s+/).map(Number)}
+ function anim(svg,to){const fr=vb(svg),t0=performance.now(),D=(document.documentElement.classList.contains('no-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches)?0:650;
+  function st(n){const k=D?1:Math.min(1,(n-t0)/D),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;svg.setAttribute('viewBox',fr.map((v,i)=>v+(to[i]-v)*e).join(' '));if(k<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
+ function capaFig(){const v=document.getElementById('view');return v&&!S.cur?v.querySelector('.cp-hd .pc-map, .pc-map'):null}
+ window.pmeCapaUF=function(uf,doSelect){const f=capaFig();if(!f)return;const svg=f.querySelector('svg');if(!svg)return;
+  if(!svg.dataset.vb0)svg.dataset.vb0=svg.getAttribute('viewBox');
+  svg.querySelectorAll('.uf').forEach((p,i)=>{p.style.setProperty('--i',i);p.classList.toggle('on',p.dataset.uf===uf);p.classList.remove('pop')});
+  f.classList.toggle('pme-sel',!!uf);
+  let lab=f.querySelector('.pme-uflab');if(!lab){lab=document.createElement('span');lab.className='pme-uflab';lab.setAttribute('aria-live','polite');f.appendChild(lab)}
+  lab.textContent=uf&&typeof UF!=='undefined'&&UF[uf]?UF[uf][0]:'';let vbb=f.querySelector('.pme-verbr');if(uf&&!vbb){vbb=document.createElement('button');vbb.type='button';vbb.className='pme-verbr';vbb.textContent='Ver o Brasil';vbb.addEventListener('click',()=>{const s=document.getElementById('ini-uf');if(s){s.value='';s.dispatchEvent(new Event('change',{bubbles:true}))}window.pmeCapaUF('',false)});f.appendChild(vbb)}if(vbb)vbb.hidden=!uf;
+  try{const p=uf&&svg.querySelector('.uf[data-uf="'+uf+'"]');if(p){svg.appendChild(p);void p.getBoundingClientRect();p.classList.add('pop');const bb=p.getBBox(),v0=svg.dataset.vb0.split(/\s+/).map(Number),w=Math.max(bb.width,bb.height)*2.2,ww=Math.min(Math.max(w,v0[2]*0.35),v0[2]);anim(svg,[bb.x+bb.width/2-ww/2,bb.y+bb.height/2-ww/2,ww,ww])}else anim(svg,svg.dataset.vb0.split(/\s+/).map(Number))}catch(e){console.warn(e)}
+  if(doSelect){const s=document.getElementById('ini-uf');if(s&&s.value!==uf){s.value=uf;s.dispatchEvent(new Event('change',{bubbles:true}))}const m=document.getElementById('ini-mun');if(m)setTimeout(()=>{m.scrollIntoView({behavior:'smooth',block:'center'});try{m.focus({preventScroll:true})}catch(e){}},400)}};
+ document.addEventListener('change',e=>{if(e.target&&e.target.id==='ini-uf')window.pmeCapaUF(e.target.value,false)},true);
+ const r0=window.render;if(typeof r0==='function'){window.render=function(){r0.apply(this,arguments);try{const s=document.getElementById('ini-uf');if(s&&s.value&&!S.cur)window.pmeCapaUF(s.value,false)}catch(e){}}}
+})();
+</script></body></html>
