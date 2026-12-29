@@ -1268,9 +1268,11 @@ function appInicio(){const uf=S.iniUF||'',q=S.iniQ||'';
   return `<section class="painel cp"><div class="cp-hd"><span class="cp-k">Consulta pública</span><h2>PME 2027–2037</h2></div>
   <p class="cp-lead">Escolha o seu estado e o seu município para participar da consulta pública do Plano Municipal de Educação.</p>
   <div class="cp-row"><label class="cp-fl"><span>Estado</span><select id="ini-uf" data-ini="uf"><option value="">Escolha o estado</option>${Object.entries(UF).sort((a,b)=>a[1][0].localeCompare(b[1][0])).map(([k,v])=>`<option value="${k}"${k===uf?' selected':''}>${esc(v[0])}</option>`).join('')}</select></label>
-  <label class="cp-fl"><span>Município (pode digitar sem acentos)</span><input type="search" id="ini-q" data-ini="q" value="${esc(q)}" autocomplete="off" aria-controls="ini-res"></label></div>
+  <label class="cp-fl"><span>Município</span><select id="ini-mun" data-ini="mun"${uf?'':' disabled'}>${appIniOpts(uf)}</select></label></div>
+  <div class="cp-row"><label class="cp-fl"><span>Ou digite o nome do município (pode ser sem acentos)</span><input type="search" id="ini-q" data-ini="q" value="${esc(q)}" autocomplete="off" aria-controls="ini-res" placeholder="Ex.: Valença do Piauí"></label></div>
   <ul class="cp-mres" id="ini-res" aria-live="polite">${appIniLista(q,uf)}</ul></section>`}
-function appIniLista(q,uf){if(!q&&!uf)return '';const L=cpMunRes(q,uf);return L.length?L.map(([c,m])=>`<li><button type="button" class="cp-lk" data-inim="${c}">${esc(m.nome)} – ${esc((UF[c.slice(0,2)]||['',''])[1])}</button></li>`).join(''):'<li class="nota">Nenhum município encontrado.</li>'}
+function appIniOpts(uf){if(!uf)return '<option value="">Escolha primeiro o estado</option>';const L=[];for(const [c,m] of S.muns){if(c.slice(0,2)===uf)L.push([c,m])}L.sort((a,b)=>a[1].nome.localeCompare(b[1].nome,'pt-BR'));return '<option value="">Escolha o município ('+L.length+')</option>'+L.map(([c,m])=>`<option value="${c}">${esc(m.nome)}</option>`).join('')}
+function appIniLista(q,uf){if(!q)return '';const L=cpMunRes(q,uf);return L.length?L.map(([c,m])=>`<li><button type="button" class="cp-lk" data-inim="${c}">${esc(m.nome)} – ${esc((UF[c.slice(0,2)]||['',''])[1])}</button></li>`).join(''):'<li class="nota">Nenhum município encontrado.</li>'}
 
 /* desenho da tela, preservando o foco */
 function render(){const v=document.getElementById('view');if(!v)return;const ae=document.activeElement;let sel=null,pos=null;
@@ -1283,7 +1285,7 @@ function render(){const v=document.getElementById('view');if(!v)return;const ae=
 document.addEventListener('DOMContentLoaded',()=>{const v=document.getElementById('view');
   v.addEventListener('click',e=>{const b=e.target.closest('[data-inim]');if(b){escolher(b.dataset.inim);S.cpVer='part';render();window.scrollTo(0,0);return}if(S.cur)cpClick(e)});
   v.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.ini==='q'){S.iniQ=t.value;const u=document.getElementById('ini-res');if(u)u.innerHTML=appIniLista(S.iniQ,S.iniUF||'');return}if(S.cur)cpInput(e)});
-  v.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.ini==='uf'){S.iniUF=t.value;const u=document.getElementById('ini-res');if(u)u.innerHTML=appIniLista(S.iniQ||'',S.iniUF);return}if(S.cur){const r=cpChange(e);if(t.dataset&&t.dataset.cpm)appUrl(S.cur);return r}});
+  v.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.ini==='uf'){S.iniUF=t.value;const u=document.getElementById('ini-res');if(u)u.innerHTML=appIniLista(S.iniQ||'',S.iniUF);const sm=document.getElementById('ini-mun');if(sm){sm.innerHTML=appIniOpts(S.iniUF);sm.disabled=!S.iniUF;if(S.iniUF)sm.focus()}return}if(t.dataset&&t.dataset.ini==='mun'&&t.value){escolher(t.value);S.cpVer='part';render();window.scrollTo(0,0);return}if(S.cur){const r=cpChange(e);if(t.dataset&&t.dataset.cpm)appUrl(S.cur);return r}});
   let m=String(window.APP_MUN||'');if(!/^\d{7}$/.test(m)){try{m=new URL(location.href).searchParams.get('m')||''}catch(e){m=''}}
   if(/^\d{7}$/.test(m)&&S.muns.has(m)){S.cur=m;S.cpVer='part'}
   render()});
