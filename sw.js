@@ -1,4 +1,4 @@
-const CACHE="pme-public-shell-v6-20261229-refino",ROOT=new URL("index.html",self.registration.scope).href;
+const CACHE="pme-public-shell-v7-20261229-metodologia",ROOT=new URL("index.html",self.registration.scope).href;
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(c=>c.add(new Request(ROOT,{cache:"reload",credentials:"omit"}))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("pme-public-shell-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",event=>{
