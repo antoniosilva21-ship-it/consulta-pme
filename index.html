@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Consulta Pública – PME 2027–2037</title><meta name="description" content="Consulta pública do Plano Municipal de Educação 2027–2037. A S Silva Consultoria.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"></noscript><meta name="theme-color" content="#063A2B"><meta name="color-scheme" content="light"><style>/* Consulta pública – PME 2027–2037 */
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"></noscript><meta name="theme-color" content="#063A2B"><meta name="color-scheme" content="light"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27%23C9A227%27/%3E%3Cpath d=%27M8 22l8-13 8 13%27 fill=%27none%27 stroke=%27%23063A2B%27 stroke-width=%273.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3Cpath d=%27M11.5 17h9%27 stroke=%27%23063A2B%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E"><style>/* Consulta pública – PME 2027–2037 */
 .cp .cp-hd{margin-bottom:12px}.cp .cp-k{display:block;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-t)}.cp h2{margin:2px 0 0;font-size:1.35rem;color:var(--ink)}
 .cp-mod{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 16px}
 .cp-mod button{min-height:56px;text-align:left;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 14px;cursor:pointer}
@@ -792,7 +792,7 @@ input:disabled,textarea:disabled,select:disabled{background:var(--st-dis-bg);col
 .pc-fe .cp-err:empty{display:none}
 .pc-pede{margin-top:16px;padding:12px 16px;border:1px solid var(--line-ctl,#6B7B74);border-radius:12px}
 .pc-alt{font-size:.8125rem;margin-left:6px;min-height:32px}
-.cp-dis,.btp.cp-dis,.bts.cp-dis{background:#EEF2F0!important;color:#6B7B74!important;border-color:#C5D2CC!important;box-shadow:none!important;cursor:not-allowed}
+.cp-dis,.btp.cp-dis,.bts.cp-dis{background:#EEF2F0!important;color:#4F5D57!important;border-color:#C5D2CC!important;box-shadow:none!important;cursor:not-allowed}
 .pc-fig{padding:12px}
 .pc-fig .pc-dv+.pc-dv{margin-top:10px}
 .pc-map .pulse{animation-iteration-count:3}
@@ -804,6 +804,17 @@ h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:none!important;box-shado
 .pc-tutin{margin:0 0 16px}.pc-tutin .pc-tut{max-width:none;box-shadow:var(--sh-1);border:1px solid var(--line);border-top:5px solid var(--gold);padding:16px 20px}
 .pc-tutin .pc-tut h2{font-size:1.125rem}
 @media (max-width:560px){.cp .cp-hd h2,.cp .cp-hd.pc-hasmap h2{font-size:1.45rem;line-height:1.2}}
+.pc-alt{min-height:44px;min-width:44px;display:inline-flex;align-items:center}
+.a11y-at a,.a11y-skip a,.ds-brand{min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:560px){.cp-link .cp-fl{display:none!important}}
+.ds-brand{min-width:44px}
+.top .ds-brand>span{display:inline-block!important;font-size:.9375rem;line-height:1.1}
+.top .ds-brand small{display:block!important}
+@media (max-width:560px){
+ .a11y-bar .a11y-in{padding:4px 8px}
+ .a11y-gr{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:thin;gap:4px!important;justify-content:flex-start!important}
+ .a11y-gr button{flex:0 0 auto;min-height:44px;padding:4px 10px!important;font-size:.8125rem}}
+.cp .cp-hd.pc-hasmap>.pc-seals{grid-column:1/-1}
 
 /* =====================================================================
    motion.css · Sistema de movimento
@@ -1055,6 +1066,68 @@ html.no-motion .d-check .d-tick i,html.no-motion .d-check .d-ring{transform:none
 
 /* ---------- 7. Impressão ---------- */
 @media print{.d-rv{opacity:1!important;transform:none!important}.d-bar::after,.d-rip,.mo-burst,.pc-sk::after,.cp-prot::after,.cp-pb::after{display:none!important}}
+
+/* ===== Camada A13: mapa interativo, gráficos que entram na tela, progresso por transform ===== */
+/* capa: o texto fica na coluna 1 e o mapa ocupa só as linhas do texto (sem vão entre o título e os selos) */
+.cp .cp-hd.pc-hasmap>:not(.pc-map){grid-column:1}
+.cp .cp-hd.pc-hasmap>.pc-map{grid-row:1/span 5}
+.cp .cp-hd .pc-seals{margin-bottom:var(--sp-3,12px)}
+/* mapa */
+.pc-map{position:relative}
+.pc-map svg{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pc-map .pc-zg{transform-origin:0 0}
+.pc-map .uf{vector-effect:non-scaling-stroke}
+.pc-map.pc-int .uf{cursor:pointer}
+.pc-map.pc-int .uf:hover,.pc-map.pc-int .uf:focus{fill:#E9C565;stroke:#FFF3C4}
+.pc-map.pc-int .uf:focus{outline:none}
+.pc-map.pc-int .uf:focus-visible{stroke:#fff;stroke-width:2.4}
+.pc-map.pc-int .uf.sel{fill:var(--gold,#C9A227);stroke:#FFF3C4;stroke-width:1.4}
+.pc-map .pc-mk{transform-box:view-box}
+.pc-map .pc-mk circle{vector-effect:non-scaling-stroke}
+.pc-tip{position:absolute;left:0;top:0;z-index:3;pointer-events:none;white-space:nowrap;background:#04281E;color:#fff;font-size:.8125rem;font-weight:600;line-height:1.2;padding:5px 9px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;transform:translate3d(var(--tx,0),var(--ty,0),0)}
+.pc-tip.on{opacity:1}
+.pc-verbr{display:inline-flex;align-items:center;gap:6px;margin:8px auto 0;min-height:36px;padding:6px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.7);background:rgba(4,40,30,.35);color:#fff;font:inherit;font-size:.8125rem;font-weight:600;cursor:pointer}
+.pc-verbr:focus-visible{outline:3px solid #FFE14D;outline-offset:2px}
+.pc-map.br figcaption.pc-maph{display:block;margin-top:6px}
+@media (max-width:760px){
+  /* na capa o mapa vira o seletor: linha própria, largo o bastante para o toque */
+  .cp .cp-hd.pc-hasmap.pc-capa{grid-template-columns:minmax(0,1fr)}
+  .cp .cp-hd.pc-hasmap.pc-capa>.pc-map{grid-column:1;grid-row:auto;justify-self:center;max-width:min(320px,86vw);margin:4px 0 8px}
+  .cp .cp-hd.pc-hasmap.pc-capa>.pc-map figcaption{display:block}
+  .pc-verbr{display:flex;margin:6px 0 0;font-size:.75rem;min-height:32px;padding:4px 10px}
+}
+/* progresso: só transform */
+.cp-pb i{transform-origin:0 50%}
+.cp-pb.pc-pbx i{width:100%!important;transform:scaleX(var(--p,0))}
+/* gráficos: texto legível sobre a linha da meta */
+.asdv text.pc-halo{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.pc-dvt{margin:0 0 4px;font-size:.875rem;font-weight:700;color:#1F2A26;line-height:1.35}
+.pc-dvt.ok{color:#0B6B3A}
+
+@media (prefers-reduced-motion:no-preference){
+  html:not(.no-motion) .pc-map .pc-zg,html:not(.no-motion) .pc-map .pc-mk{transition:transform 700ms cubic-bezier(.65,0,.35,1)}
+  html:not(.no-motion) .pc-tip{transition:opacity 120ms ease-out}
+  html:not(.no-motion) .pc-map.pc-z .pulse{opacity:0;animation:pcz-pulse 1.3s cubic-bezier(.22,.8,.26,1) 3 both,pcz-end .3s ease-out 3.9s forwards}
+  html:not(.no-motion) .pc-map.pc-z .dot{transform-box:fill-box;transform-origin:center;animation:pcz-pop 360ms cubic-bezier(.34,1.4,.5,1) both}
+  html:not(.no-motion) .cp-pb.pc-pbx i{transition:transform 480ms cubic-bezier(.22,.8,.26,1)}
+  /* gráfico espera a tela: barras recolhidas até aparecer, depois crescem */
+  html:not(.no-motion) .pc-dvw .asdv-bar{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0)}
+  html:not(.no-motion) .pc-dvw .asdv-fade,html:not(.no-motion) .pc-dvw .asdv-linha,html:not(.no-motion) .pc-dvw .asdv-pt{opacity:0}
+  @keyframes pcz-pulse{0%{opacity:.95;transform:scale(.6)}100%{opacity:0;transform:scale(3.2)}}
+  @keyframes pcz-end{to{opacity:.55;transform:scale(1)}}
+  @keyframes pcz-pop{0%{transform:scale(.4)}100%{transform:scale(1)}}
+}
+.pc-map .pulse{transform-box:fill-box;transform-origin:center}
+html.mo-paused .pc-map *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.pc-map .pc-zg,.pc-map .pc-mk,.cp-pb i,.pc-tip{transition:none!important}.pc-dvw .asdv-bar{transform:none!important}.pc-dvw *{opacity:1!important}}
+html.no-motion .pc-map .pc-zg,html.no-motion .pc-map .pc-mk,html.no-motion .cp-pb i,html.no-motion .pc-tip{transition:none!important}
+html.no-motion .pc-dvw .asdv-bar{transform:none!important}html.no-motion .pc-dvw *{opacity:1!important}
+html.pc-hc .pc-map.pc-int .uf:hover,html.pc-hc .pc-map.pc-int .uf:focus,html.pc-hc .pc-map .uf.sel{fill:#FFE14D}
+@media print{.pc-tip,.pc-verbr{display:none}}
+/* enquanto espera o zoom, o pulso antigo fica parado (o pulso de 3 ciclos vem depois do zoom) */
+html:not(.no-motion) .pc-map.pc-zw .pulse{animation:none;opacity:0}
+/* zoom: o estado aproximado não sai da moldura do mapa nem cobre a página */
+.pc-map.pc-zm svg{overflow:hidden;border-radius:12px}
 </style></head><body><script>/* =====================================================================
    Barra de acessibilidade – Consulta Pública do PME 2027–2037
    A S Silva Consultoria · WCAG 2.2 AA e eMAG 3.1
@@ -1386,14 +1459,14 @@ html.no-motion .d-check .d-tick i,html.no-motion .d-check .d-ring{transform:none
     });
 
     var gr = el('div', { class: 'a11y-gr', role: 'group', 'aria-label': 'Ajustes de leitura' });
-    bt.mais = botao('a11y-mais', 'Aumentar a fonte', 'A+', function () { fonte(1); });
-    bt.menos = botao('a11y-menos', 'Diminuir a fonte', 'A−', function () { fonte(-1); });
-    bt.pad = botao('a11y-pad', 'Fonte no tamanho padrão', 'A', function () { fonte(0); });
-    bt.ac = botao('a11y-ac', 'Alto contraste', 'Contraste', function () {
+    bt.mais = botao('a11y-mais', 'A+: aumentar a fonte', 'A+', function () { fonte(1); });
+    bt.menos = botao('a11y-menos', 'A−: diminuir a fonte', 'A−', function () { fonte(-1); });
+    bt.pad = botao('a11y-pad', 'A: fonte no tamanho padrão', 'A', function () { fonte(0); });
+    bt.ac = botao('a11y-ac', 'Contraste alto', 'Contraste', function () {
       pref.contraste = !pref.contraste; gravar(); aplicarClasses();
       avisar(pref.contraste ? 'Alto contraste ativado.' : 'Alto contraste desativado.');
     }, true);
-    bt.rm = botao('a11y-rm', 'Reduzir movimento', 'Movimento', function () {
+    bt.rm = botao('a11y-rm', 'Movimento: reduzir animações', 'Movimento', function () {
       pref.movimento = !pref.movimento; gravar(); aplicarClasses();
       avisar(pref.movimento ? 'Animações desativadas.' : 'Animações ativadas.');
     }, true);
@@ -1432,9 +1505,9 @@ html.no-motion .d-check .d-tick i,html.no-motion .d-check .d-ring{transform:none
   };
 })();
 </script><script>(function(){var g=document.querySelector(".a11y-gr");if(!g)return;var b=document.createElement("button");b.type="button";b.setAttribute("data-pc","tut");b.setAttribute("aria-label","Como participar: tutorial de 3 passos");b.textContent="Como participar";g.insertBefore(b,g.firstChild)})();</script>
-<header class="top"><div class="top-in"><a class="ds-brand" href="./" aria-label="A S Silva Consultoria, página inicial"><svg class="d-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="#C9A227"/><path d="M8 22l8-13 8 13" fill="none" stroke="#063A2B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 17h9" stroke="#063A2B" stroke-width="3" stroke-linecap="round"/></svg><span>A S Silva<small>Consultoria</small></span></a><h1 class="top-t">Consulta Pública do PME 2027–2037</h1></div></header>
+<header class="top"><div class="top-in"><a class="ds-brand" href="./" aria-label="A S Silva Consultoria, página inicial"><svg class="d-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="#C9A227"/><path d="M8 22l8-13 8 13" fill="none" stroke="#063A2B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 17h9" stroke="#063A2B" stroke-width="3" stroke-linecap="round"/></svg><span>A S Silva<small> Consultoria</small></span></a><h1 class="top-t">Consulta Pública do PME 2027–2037</h1></div></header>
 <p id="dl-box" hidden><a href="#">Abrir o arquivo</a></p>
-<main id="view" aria-live="off" tabindex="-1"><section class="painel pc-boot" aria-busy="true"><p class="sr" role="status">Carregando a consulta…</p><span class="pc-sk" style="height:150px;border-radius:12px"></span><span class="pc-sk" style="height:22px;width:60%"></span><span class="pc-sk" style="height:16px;width:85%"></span><span class="pc-sk" style="height:16px;width:78%"></span><span class="pc-sk" style="height:48px;width:220px"></span></section></main>
+<main id="view" aria-live="off" tabindex="-1"><section class="painel cp pc-boot" aria-busy="true"><div class="cp-hd"><span class="cp-k">Participação social</span><h2>Consulta Pública do Plano Municipal de Educação (PME) 2027–2037</h2><p class="d-hero-lead">Participe da construção do Plano Municipal de Educação do seu município. Conheça os dados oficiais, opine sobre os objetivos e acompanhe a resposta a cada proposta. Estamos carregando os dados oficiais de todos os municípios; em conexões lentas isso pode levar alguns segundos.</p></div><p class="sr" role="status">Carregando a consulta…</p><span class="pc-sk" style="height:22px;width:60%"></span><span class="pc-sk" style="height:16px;width:85%"></span><span class="pc-sk" style="height:16px;width:78%"></span><span class="pc-sk" style="height:48px;width:220px"></span></section></main>
 <footer class="rod" id="rodape">Consulta pública do Plano Municipal de Educação (PME) 2027–2037, realizada pela Secretaria Municipal de Educação, em alinhamento ao PNE 2026–2036 (Lei nº 15.388/2026). Plataforma: A S Silva Consultoria. Dados oficiais: Inep, MEC, FNDE, IBGE e Ministério da Saúde.</footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>/* Página estática: fala com o Apps Script só por fetch, sem cookies (evita o erro das várias contas Google) */
@@ -3311,14 +3384,14 @@ const r0=render;render=function(){r0();try{pos()}catch(e){console.warn('design',
     });
 
     var gr = el('div', { class: 'a11y-gr', role: 'group', 'aria-label': 'Ajustes de leitura' });
-    bt.mais = botao('a11y-mais', 'Aumentar a fonte', 'A+', function () { fonte(1); });
-    bt.menos = botao('a11y-menos', 'Diminuir a fonte', 'A−', function () { fonte(-1); });
-    bt.pad = botao('a11y-pad', 'Fonte no tamanho padrão', 'A', function () { fonte(0); });
-    bt.ac = botao('a11y-ac', 'Alto contraste', 'Contraste', function () {
+    bt.mais = botao('a11y-mais', 'A+: aumentar a fonte', 'A+', function () { fonte(1); });
+    bt.menos = botao('a11y-menos', 'A−: diminuir a fonte', 'A−', function () { fonte(-1); });
+    bt.pad = botao('a11y-pad', 'A: fonte no tamanho padrão', 'A', function () { fonte(0); });
+    bt.ac = botao('a11y-ac', 'Contraste alto', 'Contraste', function () {
       pref.contraste = !pref.contraste; gravar(); aplicarClasses();
       avisar(pref.contraste ? 'Alto contraste ativado.' : 'Alto contraste desativado.');
     }, true);
-    bt.rm = botao('a11y-rm', 'Reduzir movimento', 'Movimento', function () {
+    bt.rm = botao('a11y-rm', 'Movimento: reduzir animações', 'Movimento', function () {
       pref.movimento = !pref.movimento; gravar(); aplicarClasses();
       avisar(pref.movimento ? 'Animações desativadas.' : 'Animações ativadas.');
     }, true);
@@ -3399,7 +3472,7 @@ function mapa(cod,anim){const G=geo();if(!G.uf||!Object.keys(G.uf).length)return
     const ks=Object.keys(G.uf).sort((a,b)=>{if(a===uf)return 1;if(b===uf)return -1;const da=C[a]?Math.hypot(C[a][0]-o[0],C[a][1]-o[1]):0,db=C[b]?Math.hypot(C[b][0]-o[0],C[b][1]-o[1]):0;return da-db});
     const pts=cod&&G.c[cod];const nomeUF=uf&&typeof UF!=='undefined'&&UF[uf]?UF[uf][0]:'';const nm=cod&&typeof npCtx==='function'?npCtx(cod).nome:'';
     const t=cod?`Mapa do Brasil com ${nomeUF} em destaque${pts?' e a localização de '+nm:''}`:'Mapa do Brasil com os 27 estados';
-    MAPC[key]=`<svg viewBox="${G.vb.join(' ')}" role="img" aria-label="${H(t)}" focusable="false"><g>${ks.map((k,i)=>`<path class="uf${k===uf?' on':''}" style="--i:${i}" d="${G.uf[k]}"/>`).join('')}</g>${pts?`<circle class="pulse" cx="${pts[0]}" cy="${pts[1]}" r="4"/><circle class="dot" cx="${pts[0]}" cy="${pts[1]}" r="3.6"/>`:''}</svg>`;
+    MAPC[key]=`<svg viewBox="${G.vb.join(' ')}" role="img" aria-label="${H(t)}" focusable="false"><g>${ks.map((k,i)=>`<path class="uf${k===uf?' on':''}" data-uf="${k}" style="--i:${i}" d="${G.uf[k]}"/>`).join('')}</g>${pts?`<circle class="pulse" cx="${pts[0]}" cy="${pts[1]}" r="4"/><circle class="dot" cx="${pts[0]}" cy="${pts[1]}" r="3.6"/>`:''}</svg>`;
     MAPC[key+'cap']=cod?H(nm+(nomeUF?' – '+((UF[uf]||[])[1]||''):'')):'5.570 municípios'}
   const f=document.createElement('figure');f.className='pc-map'+(cod?'':' br')+(anim&&!RM()?' anim':'');f.innerHTML=MAPC[key]+`<figcaption>${MAPC[key+'cap']}</figcaption>`;return f}
 function selos(){const u=document.createElement('ul');u.className='pc-seals';u.setAttribute('aria-label','Referências da consulta');
@@ -3448,13 +3521,13 @@ function cpFocar(sel){const n=document.querySelector(sel);if(!n)return;if(!n.mat
 window.cpFocar=cpFocar;
 
 /* ---------- WhatsApp obrigatório, e-mail validado ---------- */
-const waDig=s=>String(s||'').replace(/\D/g,'').slice(0,11);
-const waMask=d=>!d?'':d.length<3?'('+d:d.length<7?`(${d.slice(0,2)}) ${d.slice(2)}`:`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;
+const waDig=s=>{let d=String(s||'').replace(/\D/g,'');if(d.length>11&&/^\+?\s*55/.test(String(s||'').trim()))d=d.slice(2);return d.slice(0,15)};
+const waMask=d=>{d=String(d||'').slice(0,11);return !d?'':d.length<3?'('+d:d.length<7?`(${d.slice(0,2)}) ${d.slice(2)}`:`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`};
 const waOk=d=>/^[1-9][1-9]9\d{8}$/.test(d||'');
 const emOk=e=>!e||!String(e).trim()||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e).trim());
 const WA_ERR='Confira o número: informe o DDD e os 9 dígitos do celular.';
 const WA_LGPD='O WhatsApp é obrigatório e serve só para a Secretaria falar com você sobre a consulta. Ele fica guardado separado das respostas e não aparece em relatórios. Nome e e-mail são opcionais.';
-function waCampo(P){const d=P.whatsapp||'',inv=d.length===11&&!waOk(d);return `<div class="cp-row pc-warow"><div class="pc-fe pc-wa"><label class="cp-fl"><span>WhatsApp (seu ou do seu responsável, se você tiver menos de 18 anos) <span class="cp-obr">(obrigatório)</span></span><input type="tel" inputmode="tel" autocomplete="tel-national" enterkeyhint="done" maxlength="15" data-pcwa="1" id="pc-wa" value="${H(waMask(d))}" placeholder="(DD) 9XXXX-XXXX" aria-required="true" aria-describedby="pc-wa-h pc-wa-e"${inv?' aria-invalid="true"':''}></label><small id="pc-wa-h">${WA_LGPD}</small><small id="pc-wa-e" class="cp-err" aria-live="polite">${inv?WA_ERR:''}</small></div></div>`}
+function waCampo(P){const d=P.whatsapp||'',inv=d.length===11&&!waOk(d);return `<div class="cp-row pc-warow"><div class="pc-fe pc-wa"><label class="cp-fl"><span>WhatsApp (seu ou do seu responsável, se você tiver menos de 18 anos) <span class="cp-obr">(obrigatório)</span></span><input type="tel" inputmode="tel" autocomplete="tel-national" enterkeyhint="done" maxlength="20" data-pcwa="1" id="pc-wa" value="${H(waMask(d))}" placeholder="(DD) 9XXXX-XXXX" aria-required="true" aria-describedby="pc-wa-e pc-wa-h"${inv?' aria-invalid="true"':''}></label><small id="pc-wa-h">${WA_LGPD}</small><small id="pc-wa-e" class="cp-err" aria-live="polite">${inv?WA_ERR:''}</small></div></div>`}
 const avTxt=P=>{const base=P.perfil&&(P.perfil!=='gp'||P.sub)&&P.lgpd&&(P.origem!=='escuta'||P.local.trim());return base?(emOk(P.email)?'Informe o WhatsApp com DDD para continuar.':'Confira o e-mail ou deixe o campo em branco.'):'Escolha o segmento, informe o WhatsApp e marque o consentimento para continuar.'};
 if(typeof cpIdent==='function'){const i0=cpIdent;cpIdent=function(cod,P){let h=i0(cod,P);const k='<label class="cp-chk cp-lgpd">';const i=h.indexOf(k);if(i>=0)h=h.slice(0,i)+waCampo(P)+h.slice(i);
   h=h.replace(/<p class="cp-av" aria-live="polite">[^<]*<\/p>/,`<p class="cp-av" id="cp-id-av">${cpPode(P)?'':avTxt(P)}</p>`);return h}}
@@ -3468,12 +3541,12 @@ if(typeof cpEnviar==='function'){const e0=cpEnviar;cpEnviar=async function(cod){
   if(prevAberta(cod)===false){dizer('O envio ainda não abriu. Suas respostas estão salvas neste aparelho.');return}
   await e0(cod);setTimeout(()=>{const Q=cpSt(cod);if(Q.et==='ok'){delete Q.pcPede;SS.del(pessKey(cod));cpFocar('.cp-ok h3');dizer('Contribuição enviada. Protocolo '+Q.prot+'.')}else cpFocar('.cp-res .cp-err')},30)}}
 document.addEventListener('input',e=>{const t=e.target;if(!t||!t.dataset||!S.cur)return;
-  if(t.dataset.pcwa==='1'){const P=cpSt(S.cur);const d=waDig(t.value);P.whatsapp=d;const m=waMask(d);if(t.value!==m){t.value=m;try{t.setSelectionRange(m.length,m.length)}catch(x){}}
-    const er=document.getElementById('pc-wa-e'),inv=d.length===11&&!waOk(d);t.setAttribute('aria-invalid',String(inv));if(er)er.textContent=inv?WA_ERR:'';if(P.et==='id')cpBotaoId(P);else ariaDis()}
+  if(t.dataset.pcwa==='1'){const P=cpSt(S.cur);if(!t.value||(e.inputType&&e.inputType.startsWith('delete')))t.dataset.raw=e.data||'';else if(e.data)t.dataset.raw=(t.dataset.raw||'')+e.data;const d=waDig(/^\+?\s*55/.test(t.dataset.raw||'')?t.dataset.raw:t.value);P.whatsapp=d;const m=waMask(d);if(t.value!==m){t.value=m;try{t.setSelectionRange(m.length,m.length)}catch(x){}}
+    t.dataset.raw=t.dataset.raw||'';const er=document.getElementById('pc-wa-e'),inv=(d.length>=11&&!waOk(d))||(!d&&/\S/.test(e.data||''));t.setAttribute('aria-invalid',String(inv));if(er)er.textContent=inv?WA_ERR:'';if(P.et==='id')cpBotaoId(P);else ariaDis()}
   if(t.dataset.cpf==='email'){const P=cpSt(S.cur);P.email=t.value;const er=document.getElementById('cp-email-err');const bad=!!(t.value.trim()&&!emOk(t.value)&&/@.*\./.test(t.value));if(er)er.textContent=bad?'Confira o e-mail. Exemplo: nome@dominio.com.br':'';t.setAttribute('aria-invalid',String(bad));cpBotaoId(P)}
   if(t.id==='ini-q'||t.dataset.cpm==='q'){setTimeout(()=>{const u=document.getElementById(t.id==='ini-q'?'ini-res':'cp-m-res');if(!u)return;const n=u.querySelectorAll('button').length;const msg=t.value.trim()?(n?`${n} ${n===1?'município encontrado':'municípios encontrados'}`:'Nenhum município encontrado'):'';const c=document.getElementById('ini-cnt');if(c&&t.id==='ini-q')c.textContent=msg;dizer(msg)},350)}});
 document.addEventListener('blur',e=>{const t=e.target;if(!t||!t.dataset||!S.cur)return;
-  if(t.dataset.pcwa==='1'){const d=waDig(t.value),er=document.getElementById('pc-wa-e');if(d&&!waOk(d)){t.setAttribute('aria-invalid','true');if(er)er.textContent=WA_ERR}}
+  if(t.dataset.pcwa==='1'){const P=cpSt(S.cur),er=document.getElementById('pc-wa-e');if((t.dataset.raw||t.value)&&!waOk(P.whatsapp)){t.setAttribute('aria-invalid','true');if(er)er.textContent=WA_ERR}}
   if(t.dataset.cpf==='email'){const er=document.getElementById('cp-email-err');if(t.value.trim()&&!emOk(t.value)){t.setAttribute('aria-invalid','true');if(er)er.textContent='Confira o e-mail. Exemplo: nome@dominio.com.br'}}},true);
 
 /* "Continuar" e "Enviar" com aria-disabled: continuam na tabulação e explicam o que falta */
@@ -3504,7 +3577,7 @@ async function copiar(txt,campo){let okc=false;try{if(navigator.clipboard&&windo
   if(!okc){const i=campo||Object.assign(document.createElement('textarea'),{value:txt});if(!campo){i.setAttribute('readonly','');i.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(i)}try{i.select();i.setSelectionRange(0,txt.length);okc=document.execCommand('copy')}catch(e){}if(!campo)i.remove()}return okc}
 if(typeof cpCopiar==='function'){cpCopiar=async function(cod){const u=cpLinkUrl(cod);const cel=(()=>{try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}})();
   if(cel&&navigator.share){try{await navigator.share({title:document.title,url:u});return}catch(e){if(e&&e.name==='AbortError')return}}
-  const okc=await copiar(u,document.getElementById('cp-link-in'));toast(okc?'Link copiado.':'Toque e segure no link acima para copiar.')}}
+  const ci=document.getElementById('cp-link-in');const okc=await copiar(u,ci&&ci.offsetWidth>40?ci:null);toast(okc?'Link copiado.':'Toque e segure no link acima para copiar.')}}
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-pc="copprot"]');if(!b)return;const p=b.dataset.prot||'';const okc=await copiar(p);toast(okc?'Protocolo copiado.':'Selecione o protocolo e copie.');dizer(okc?'Protocolo copiado.':'')});
 
 /* ---------- feedback imediato ao marcar ---------- */
@@ -3558,6 +3631,9 @@ function pos(){const v=document.getElementById('view');if(!v)return;const sec=v.
   if(hd&&!hd.querySelector('.pc-map')){let mostra=!cod;if(cod){try{const P=cpSt(cod),C=cpCfg(cod),st=C?cpSitu(C.cfg):'ab';mostra=S.cpVer!=='dev'&&(st!=='ab'||P.et==='intro')}catch(e){}}
     if(mostra){const m=mapa(cod,nova);if(m){hd.classList.add('pc-hasmap');hd.appendChild(m)}const h2=hd.querySelector('h2');if(h2&&!hd.querySelector('.pc-seals'))h2.after(selos())}}
   desenharGraficos(sec);acessiveis(sec);
+  /* links de salto apontam para alvos que existem nesta tela */
+  const alvo={2:['#pc-menu','#ini-uf','.cp-chips button'],3:['#ini-q','#cp-dev-q','#cp-m-q']};document.querySelectorAll('a[data-atalho]').forEach(a=>{const L=alvo[a.dataset.atalho];if(!L)return;for(const q of L){const n=document.querySelector(q);if(n){if(!n.id)n.id='pc-alvo-'+a.dataset.atalho;a.setAttribute('href','#'+n.id);break}}});
+  if(cod){try{const P=cpSt(cod),L=cpObjs(P);sec.querySelectorAll('.cp-acts [data-cp^="obj:"]').forEach(x=>{const j=+x.dataset.cp.slice(4),n=L[j];if(n==null)return;x.setAttribute('aria-label',`${x.textContent.trim()}: objetivo ${n}, ${cpTemObj(P.resp[n])?'respondido':'não respondido'}`)})}catch(e){}}
   if(cod){try{const P=cpSt(cod);
     if(P.enviando){const b=sec.querySelector('[data-cp="enviar"]');if(b){b.dataset.pcBusy='1';b.disabled=true;b.setAttribute('aria-busy','true');b.classList.add('mo-busy');b.innerHTML='<span class="pc-spin" aria-hidden="true"></span> Enviando… não feche esta página'}
       const pr=sec.querySelector('.cp-prot');if(pr&&pr.textContent.trim()==='—')pr.textContent=''}
@@ -3582,6 +3658,109 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.i
 const r1=render;render=function(){r1();try{pos()}catch(e){console.warn('parecer',e)}};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(montar,0));else montar();
 window.__pc={mapa,waOk,waMask,emOk};
+})();
+</script>
+<script>/* ===== Camada A13: mapa interativo, zoom no estado, gráficos que entram na tela, progresso por transform ===== */
+(function(){
+'use strict';
+const DE=document.documentElement;
+const RM=()=>{if(DE.classList.contains('no-motion')||DE.classList.contains('a11y-rm'))return true;try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+const nomeUF=k=>(typeof UF!=='undefined'&&UF[k])?UF[k][0]:k;
+const NS='http://www.w3.org/2000/svg';
+function falar(m){const s=document.getElementById('pc-st');if(!s)return;s.textContent='';setTimeout(()=>{s.textContent=m},60)}
+
+/* ---------- capa: o mapa escolhe o estado ---------- */
+function tip(fig){let t=fig.querySelector('.pc-tip');if(!t){t=document.createElement('div');t.className='pc-tip';t.setAttribute('aria-hidden','true');fig.appendChild(t)}return t}
+function mostrarTip(fig,p){const t=tip(fig);t.textContent=nomeUF(p.dataset.uf);const r=p.getBoundingClientRect(),f=fig.getBoundingClientRect();
+  const w=t.offsetWidth,h=t.offsetHeight;let x=r.left+r.width/2-f.left-w/2,y=r.top+Math.min(r.height*.35,18)-f.top-h-4;
+  const min=-(f.left-8),max=innerWidth-f.left-w-8;x=Math.max(min,Math.min(max,x));if(y<-h)y=r.bottom-f.top+4;
+  t.style.setProperty('--tx',Math.round(x)+'px');t.style.setProperty('--ty',Math.round(y)+'px');t.classList.add('on')}
+function escolherUF(k,fig){const sel=document.getElementById('ini-uf'),sm=document.getElementById('ini-mun');if(!sel)return;
+  if(sm)sm.focus=function(){HTMLElement.prototype.focus.call(this,{preventScroll:true})};
+  sel.value=k;sel.dispatchEvent(new Event('change',{bubbles:true}));
+  fig.querySelectorAll('.uf.sel').forEach(x=>{x.classList.remove('sel');x.removeAttribute('aria-pressed')});
+  const p=fig.querySelector(`.uf[data-uf="${k}"]`);if(p){p.classList.add('sel');p.setAttribute('aria-pressed','true')}
+  const n=sm?sm.options.length-1:0;falar(`${nomeUF(k)} escolhido. ${n>0?n+' municípios na lista. ':''}Agora escolha o município.`);
+  const alvo=sm&&sm.closest('label');if(alvo){try{alvo.scrollIntoView({behavior:RM()?'auto':'smooth',block:'center'})}catch(e){alvo.scrollIntoView()}}
+  if(sm){try{delete sm.focus}catch(e){}if(document.activeElement!==sm)HTMLElement.prototype.focus.call(sm,{preventScroll:true})}}
+function mapaCapa(fig){const hd=fig.parentNode;if(hd)hd.classList.add('pc-capa');fig.classList.add('pc-int');const svg=fig.querySelector('svg');if(!svg)return;
+  svg.setAttribute('role','group');svg.setAttribute('aria-label','Mapa do Brasil: escolha o seu estado. Toque no estado ou use Tab e Enter.');svg.removeAttribute('focusable');
+  const atual=S.iniUF||'';
+  [...svg.querySelectorAll('.uf[data-uf]')].sort((a,b)=>nomeUF(a.dataset.uf).localeCompare(nomeUF(b.dataset.uf),'pt-BR')).forEach(p=>{p.setAttribute('tabindex','0');p.setAttribute('role','button');p.setAttribute('aria-label','Escolher '+nomeUF(p.dataset.uf));if(p.dataset.uf===atual){p.classList.add('sel');p.setAttribute('aria-pressed','true')}});
+  /* ordem de tabulação alfabética, como no seletor */
+  const g=svg.querySelector('g'),L=[...g.querySelectorAll('.uf[data-uf]')].sort((a,b)=>nomeUF(a.dataset.uf).localeCompare(nomeUF(b.dataset.uf),'pt-BR'));
+  L.forEach(p=>p.parentNode.appendChild(p));
+  const cap=fig.querySelector('figcaption');if(cap&&!cap.dataset.a13){cap.dataset.a13='1';cap.classList.add('pc-maph');cap.textContent='Toque no seu estado · 5.570 municípios'}
+  svg.addEventListener('pointerover',e=>{const p=e.target.closest('.uf[data-uf]');if(p)mostrarTip(fig,p)});
+  svg.addEventListener('pointerout',e=>{if(!e.relatedTarget||!svg.contains(e.relatedTarget)||!e.relatedTarget.closest('.uf'))tip(fig).classList.remove('on')});
+  svg.addEventListener('focusin',e=>{const p=e.target.closest('.uf[data-uf]');if(p)mostrarTip(fig,p)});
+  svg.addEventListener('focusout',()=>tip(fig).classList.remove('on'));
+  svg.addEventListener('click',e=>{const p=e.target.closest('.uf[data-uf]');if(p){tip(fig).classList.remove('on');escolherUF(p.dataset.uf,fig)}});
+  svg.addEventListener('keydown',e=>{const p=e.target.closest&&e.target.closest('.uf[data-uf]');if(!p)return;
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();tip(fig).classList.remove('on');escolherUF(p.dataset.uf,fig)}
+    else if(e.key==='Escape')tip(fig).classList.remove('on')})}
+
+/* ---------- tela do município: zoom suave no estado e pulso do ponto ---------- */
+function mapaMun(fig,cod){const svg=fig.querySelector('svg');if(!svg)return;const g=svg.querySelector('g');const uf=cod.slice(0,2);const p=svg.querySelector(`.uf[data-uf="${uf}"]`);if(!g||!p)return;
+  g.classList.add('pc-zg');fig.classList.add('pc-zm');const cs=[...svg.querySelectorAll(':scope > circle')];let mk=null;
+  if(cs.length){mk=document.createElementNS(NS,'g');mk.setAttribute('class','pc-mk');cs.forEach(c=>mk.appendChild(c));svg.appendChild(mk)}
+  let Z=null;
+  function calc(){if(Z)return Z;let bb;try{bb=p.getBBox()}catch(e){return null}if(!bb||!bb.width)return null;const vb=svg.viewBox.baseVal;
+    const k=Math.max(1,Math.min(vb.width/(bb.width*1.6),vb.height/(bb.height*1.6),5.5));const cx=bb.x+bb.width/2,cy=bb.y+bb.height/2;
+    Z={k,tx:vb.width/2-k*cx,ty:vb.height/2-k*cy};return Z}
+  function zoom(on){const z=calc();if(!z)return;fig.classList.remove('pc-z');
+    g.style.transform=on?`translate(${z.tx}px,${z.ty}px) scale(${z.k})`:'';
+    if(mk){const c=mk.querySelector('circle');const cx=+c.getAttribute('cx'),cy=+c.getAttribute('cy');mk.style.transform=on?`translate(${z.tx+z.k*cx-cx}px,${z.ty+z.k*cy-cy}px)`:''}
+    fig.dataset.zoom=on?'1':'0';const b=fig.querySelector('.pc-verbr');if(b){b.textContent=on?'Ver o Brasil':'Ver '+nomeUF(uf);b.setAttribute('aria-label',on?'Ver o mapa do Brasil inteiro':'Aproximar o mapa em '+nomeUF(uf))}
+    if(on){const fim=()=>{fig.classList.remove('pc-zw');void fig.offsetWidth;fig.classList.add('pc-z')};if(RM())fim();else setTimeout(fim,720)}}
+  const b=document.createElement('button');b.type='button';b.className='pc-verbr';b.dataset.pc='verbr';b.textContent='Ver o Brasil';fig.appendChild(b);
+  b.addEventListener('click',()=>zoom(fig.dataset.zoom!=='1'));
+  fig.classList.add('pc-zw');
+  const atraso=RM()?0:(fig.classList.contains('anim')?950:180);
+  setTimeout(()=>{if(fig.isConnected)requestAnimationFrame(()=>zoom(true))},atraso)}
+
+/* ---------- gráficos: texto que cabe e entrada animada quando aparece na tela ---------- */
+function desce(svg,y0,dy){svg.querySelectorAll('rect,text,line,circle,polyline,path').forEach(n=>{
+  if(n.tagName==='text'||n.tagName==='rect'){if(n.closest('pattern'))return;const y=parseFloat(n.getAttribute('y'));if(y>y0+0.5)n.setAttribute('y',y+dy)}
+  else if(n.tagName==='line'){const a=parseFloat(n.getAttribute('y1')),c=parseFloat(n.getAttribute('y2'));if(a>y0+0.5){n.setAttribute('y1',a+dy);n.setAttribute('y2',c+dy)}else if(c>y0)n.setAttribute('y2',c+dy)}
+  else if(n.tagName==='circle'){const y=parseFloat(n.getAttribute('cy'));if(y>y0)n.setAttribute('cy',y+dy)}});
+  const vb=svg.viewBox.baseVal;svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.width} ${vb.height+dy}`);const h=parseFloat(svg.getAttribute('height'));if(h)svg.setAttribute('height',h+dy)}
+function quebra(t,W){const pal=t.textContent.split(' ');if(pal.length<2)return false;const x=t.getAttribute('x')||0;let best=1,dif=1e9;
+  const tot=t.textContent.length;let acc=0;for(let i=1;i<pal.length;i++){acc+=pal[i-1].length+1;const d=Math.abs(acc-tot/2);if(d<dif){dif=d;best=i}}
+  const a=pal.slice(0,best).join(' '),b=pal.slice(best).join(' ');t.textContent='';[a,b].forEach((s,i)=>{const sp=document.createElementNS(NS,'tspan');sp.setAttribute('x',x);if(i)sp.setAttribute('dy','1.25em');sp.textContent=s;t.appendChild(sp)});return true}
+function ajustar(fig){const svg=fig.querySelector('svg');if(!svg)return true;const vb=svg.viewBox.baseVal,W=vb.width;if(!svg.getBoundingClientRect().width)return false;
+  const serie=!!svg.querySelector('polyline,path');
+  [...svg.querySelectorAll('text')].forEach(t=>{if(t.closest('title'))return;let bb=t.getBBox();if(!bb.width)return;
+    if(bb.width>W-2){const fs=parseFloat(t.getAttribute('font-size')||'12');const nf=Math.max(12,fs*(W-2)/bb.width);if(nf<fs){t.setAttribute('font-size',nf.toFixed(1));bb=t.getBBox()}
+      if(bb.width>W-2&&!serie){const y=parseFloat(t.getAttribute('y'));t.setAttribute('font-size',fs);t.setAttribute('text-anchor','start');t.setAttribute('x',0);if(quebra(t,W)){desce(svg,y,Math.round(fs*1.25));bb=t.getBBox()}}}
+    if(bb.x<0){t.setAttribute('text-anchor','start');t.setAttribute('x',0);t.querySelectorAll('tspan').forEach(s=>s.setAttribute('x',0))}
+    else if(bb.x+bb.width>W){t.setAttribute('text-anchor','end');t.setAttribute('x',W);t.querySelectorAll('tspan').forEach(s=>s.setAttribute('x',W))}
+    t.classList.add('pc-halo')});
+  /* textos por cima da linha da meta (o contorno branco abre a linha atrás das letras) */
+  if(!serie)[...svg.querySelectorAll(':scope > text')].forEach(t=>svg.appendChild(t));return true}
+let IO=null;
+function entrada(fig){if(!fig.classList.contains('asdv-a'))return;const r=fig.getBoundingClientRect();if(r.top<innerHeight*0.92&&r.bottom>0)return;
+  fig.classList.remove('asdv-a');fig.classList.add('pc-dvw');
+  if(!IO)IO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const f=e.target;IO.unobserve(f);f.classList.remove('pc-dvw');if(!RM())f.classList.add('asdv-a')}),{rootMargin:'0px 0px -12% 0px',threshold:0.2});
+  IO.observe(fig)}
+function graficos(root){root.querySelectorAll('.pc-dv figure.asdv:not([data-a13])').forEach(fig=>{if(!ajustar(fig))return;fig.dataset.a13='1';if('IntersectionObserver' in window)entrada(fig)})}
+
+/* ---------- progresso das respostas: só transform ---------- */
+let pctAnt=null;
+function progresso(root){const pb=root.querySelector('.cp-pb');if(!pb||pb.dataset.a13)return;pb.dataset.a13='1';const i=pb.querySelector('i');if(!i)return;
+  const pct=()=>Math.max(0,Math.min(100,parseFloat(i.style.width)||0))/100;pb.classList.add('pc-pbx');
+  const novo=pct();if(pctAnt!=null&&pctAnt!==novo&&!RM()){i.style.setProperty('--p',pctAnt);void i.offsetWidth;requestAnimationFrame(()=>i.style.setProperty('--p',novo))}else i.style.setProperty('--p',novo);pctAnt=novo;
+  new MutationObserver(()=>{const v=pct();if(String(v)!==i.style.getPropertyValue('--p')){i.style.setProperty('--p',v);pctAnt=v}}).observe(i,{attributes:true,attributeFilter:['style']})}
+
+function depois(){const v=document.getElementById('view');if(!v)return;
+  const fig=v.querySelector('.pc-map:not([data-a13])');if(fig){fig.dataset.a13='1';if(S.cur)mapaMun(fig,S.cur);else mapaCapa(fig)}
+  if(!v.querySelector('.cp-pb'))pctAnt=null;
+  graficos(v);progresso(v)}
+if(typeof render==='function'){const r0=render;render=function(){r0();try{depois()}catch(e){console.warn('a13',e)}}}
+/* gráficos desenhados depois (abrir "Ver os números", trocar de objetivo sem render) */
+try{let t=0;new MutationObserver(()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;const v=document.getElementById('view');if(v)graficos(v)})}).observe(document.getElementById('view'),{childList:true,subtree:true})}catch(e){}
+addEventListener('resize',()=>{},{passive:true});
+if(document.readyState!=='loading')try{depois()}catch(e){}
 })();
 </script>
 </body></html>
