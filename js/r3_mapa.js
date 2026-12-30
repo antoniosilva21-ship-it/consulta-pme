@@ -11,12 +11,13 @@
   var svg=p.ownerSVGElement;if(!svg||svg.dataset.r3z)return;
   ev.stopImmediatePropagation();ev.preventDefault();
   var vb0=(svg.getAttribute('viewBox')||'0 0 100 100').split(/[\s,]+/).map(Number);
-  var b=p.getBBox();var lado=Math.max(b.width,b.height)*2.6;var alvo=[b.x+b.width/2-lado/2,b.y+b.height/2-lado/2,lado,lado];
+  var b=p.getBBox();var lado=Math.max(Math.max(b.width,b.height)*7,vb0[2]*.45);if(lado>vb0[2])lado=vb0[2];var alvo=[b.x+b.width/2-lado/2,b.y+b.height/2-lado/2,lado,lado];
   svg.dataset.r3z='1';svg.classList.add('r3-indo');p.classList.add('r3-alvo');
-  var t0=performance.now(),dur=750;
-  (function passo(now){var k=Math.min(1,(now-t0)/dur),e=ease(k);
+  LIBERA=true;try{p.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}))}finally{LIBERA=false}
+  var t0=performance.now(),dur=420;
+  (function passo(now){if(!svg.isConnected)return;var k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);
    svg.setAttribute('viewBox',vb0.map(function(v,i){return (v+(alvo[i]-v)*e).toFixed(2)}).join(' '));
-   if(k<1)requestAnimationFrame(passo);else{LIBERA=true;try{p.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}))}finally{LIBERA=false;delete svg.dataset.r3z}}})(t0);
+   if(k<1)requestAnimationFrame(passo);else delete svg.dataset.r3z})(t0);
  },true);
  /* 2. Linha de chamada em curva */
  function pts(d){var n=(d.match(/-?\d+(\.\d+)?/g)||[]).map(Number),r=[];for(var i=0;i+1<n.length;i+=2)r.push([n[i],n[i+1]]);return r}
