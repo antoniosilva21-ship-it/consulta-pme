@@ -1,4 +1,4 @@
-const CACHE="pme-public-shell-v22.1-20261230-zoom-real",ROOT=new URL("index.html",self.registration.scope).href,NAV_ESPERA=6000;
+const CACHE="pme-public-shell-v22.2-20261230-zoom-proporcional",ROOT=new URL("index.html",self.registration.scope).href,NAV_ESPERA=6000;
 /* R3 offline (Agente 7): (1) mensagem "pme-guardar" da página guarda os dados que a 1ª visita baixou antes de o SW assumir;
    (2) navegação: rede primeiro, mas com internet fraca (sem resposta em 6 s) entrega a cópia guardada e atualiza por trás;
    (3) limpeza de versões antigas mantida (caches pme-public-shell-* e ?v= anterior do mesmo arquivo). */
