@@ -1,0 +1,12 @@
+/* R3 — animações do mapa */
+svg.pmx-svg.r3-indo .pmx-mun:not(.r3-alvo){opacity:.35;transition:opacity .5s ease}
+svg.pmx-svg .pmx-mun.r3-alvo{fill:rgba(233,197,101,.75)!important;stroke:#ffe08a;stroke-width:1.2px}
+@keyframes r3-abre{0%{opacity:.25;transform:scale(2.6)}55%{opacity:1}to{opacity:1;transform:scale(1)}}
+@keyframes r3-pulso{0%{opacity:0}40%{opacity:1}70%{opacity:.55}to{opacity:1}}
+.pmm-svg.r3-entra .pmm-estado{transform-box:view-box;animation:r3-abre 1.1s cubic-bezier(.22,.8,.2,1) both!important}
+.pmm-svg.r3-entra .pmm-sel{animation:r3-pulso .7s .85s ease-out both!important}
+.pmm-svg.r3-entra .pmm-ponto{animation:pmm-fade .25s 1.15s ease-out both!important}
+.pmm-svg.r3-entra .pmm-linha{stroke-dasharray:1;stroke-dashoffset:1;animation:pmm-linha .9s 1.2s cubic-bezier(.45,0,.2,1) forwards!important}
+.pmm-svg.r3-entra .pmm-inset{animation:pmm-fade .45s 1.85s ease-out both!important}
+.pmm-linha{stroke-linecap:round}
+@media (prefers-reduced-motion:reduce){.pmm-svg.r3-entra .pmm-estado,.pmm-svg.r3-entra .pmm-sel,.pmm-svg.r3-entra .pmm-ponto,.pmm-svg.r3-entra .pmm-inset{animation:none!important}.pmm-svg.r3-entra .pmm-linha{animation:none!important;stroke-dashoffset:0}}
