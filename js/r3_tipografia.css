@@ -1,0 +1,133 @@
+/* =====================================================================
+   Consulta Publica do PME - R3 / Agente 4 (Tipografia)
+   Textos auxiliares: legendas, fontes dos dados, notas, rotulos de
+   grafico, dicas, contadores, selos e rodape.
+   Metas: celular >= 14 px e line-height >= 1,45; desktop >= 13 px; AA.
+   Tamanhos HTML em max(14px, .875rem): respeitam o A+ da barra de acessibilidade
+   (que muda o font-size do <html>) e nunca descem de 14 px com o A-.
+   Colar como o ULTIMO <style> do documento (antes de </body>): o site tem
+   regras com !important espalhadas pelo body, por isso este bloco usa
+   !important e o prefixo "body".
+   ===================================================================== */
+
+/* 1. Textos auxiliares HTML: 14 px e 1,45 em todas as larguras -------- */
+body .pmx-fonte,
+body .pmx-reft,
+body .pmx-nota,
+body .pmx-bn small,
+body .pmx-sp figcaption,
+body .pmx-cap,
+body .pmx-dica,
+body .pmx-leg,
+body .pmx-leg li,
+body .pme-mapa-mun .pmm-lg b,
+body .pme-mapa-mun .pmm-lg small,
+body .pme-mapa-mun .pmm-leg-n,
+body .pg-rot small,
+body .pg-meta,
+body .pg-meta dt,
+body .pg-meta dd,
+body .pg-fs,
+body .pg-nota,
+body .pg-load,
+body .cp-dl dt,
+body .cp-cmpm dt,
+body .cp .cp-k,
+body .cp-cnt,
+body .cp-obr,
+body .cp-op,
+body .cp-pf small,
+body .cp-leg,
+body .asdv-nota,
+body figure.asdv > p.asdv-nota,
+body .fonte,
+body .cp .fonte,
+body .cp-card .fonte,
+body .cp-bol .fonte,
+body .cp-cmpc .fonte,
+body .nota,
+body .cp .nota,
+body .rod,
+body .rod .pc-seal span,
+body #pme-offline-status,
+body .ec-txt,
+body .d-kpi span,
+body .pc-seal b,
+body .pc-seal span,
+body .cp-per .cp-sit,
+body .d-steps li,
+body .pc-fe.pc-wa small,
+body .cp-obj header small,
+body .cp-obj .pc-alinh,
+body .pc-alinh,
+body .cp-bol .cp-bk,
+body .pg-cv {
+  font-size: max(14px, .875rem) !important;
+  line-height: 1.45 !important;
+}
+
+/* Legendas de figura (ja >= 16 px): so a entrelinha sobe para 1,45 */
+body .pc-fig p.pc-cap,
+body figure.pg-card figcaption.pg-h {
+  line-height: 1.45 !important;
+}
+
+/* A legenda do mapa do municipio usa line-height 1.15 no span pai */
+body .pme-mapa-mun .pmm-lg > span {
+  line-height: 1.45 !important;
+}
+
+/* 2. Contraste AA: rotulo dos indicadores no cabecalho verde (4,14:1 -> 13:1).
+   Fora do modo "Contraste" (html.a11y-ac), que tem cores proprias. */
+html:not(.a11y-ac) body .d-kpi span {
+  color: #ecf6f1 !important;
+}
+
+/* 3. Rotulos dentro de SVG (o viewBox escala o texto) ----------------- */
+/* Valores das colunas (.pg-cv, 9,9 px no celular) ja entram no bloco 1 (14 px). */
+@media (max-width: 760px) {
+  /* Graficos de barra/serie do diagnostico (viewBox ~ largura: escala 0,986 a 1) */
+  body figure.asdv text,
+  body figure.asdv text tspan {
+    font-size: 14.2px !important;
+  }
+}
+@media (min-width: 761px) {
+  body figure.asdv text,
+  body figure.asdv text tspan {
+    font-size: 13px !important;
+  }
+}
+
+/* Mini serie historica do IDEB (viewBox 280). No celular o svg ganha 14 px de
+   respiro de cada lado e overflow visivel, para os anos das pontas (2017 e 2025)
+   nao serem cortados; o tamanho compensa a escala do viewBox (>= 14 px na tela). */
+@media (max-width: 760px) {
+  body figure.pmx-sp svg {
+    overflow: visible !important;
+    width: calc(100% - 28px) !important;
+    margin-inline: 14px !important;
+  }
+  body figure.pmx-sp text { font-size: 17px !important; }
+}
+@media (max-width: 389.98px) {
+  body figure.pmx-sp text { font-size: 19.5px !important; }
+}
+@media (max-width: 343.98px) {
+  body figure.pmx-sp text { font-size: 23px !important; }
+}
+
+/* Nome da UF no recorte do mapa do municipio (viewBox 600; escala 0,47) */
+@media (max-width: 760px) {
+  body .pme-mapa-mun .pmm-compact .pmm-uf-txt { font-size: 27px !important; }
+}
+@media (max-width: 389.98px) {
+  body .pme-mapa-mun .pmm-compact .pmm-uf-txt { font-size: 30px !important; }
+}
+/* Desktop: mapa com viewBox 1000 x 600 (escala ~0,37); 36 px => ~13,2 px na tela */
+@media (min-width: 761px) {
+  body .pme-mapa-mun .pmm-svg:not(.pmm-compact) .pmm-inset .pmm-nome,
+  body .pme-mapa-mun .pmm-svg:not(.pmm-compact) .pmm-inset .pmm-uf-txt {
+    font-size: 36px !important;
+  }
+}

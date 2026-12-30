@@ -10,12 +10,12 @@
    var e=document.createElement('span');e.className='r3-emb';e.setAttribute('aria-hidden','true');e.textContent=s[0];
    var t=document.createElement('span');t.className='r3-tx';var b=document.createElement('b');b.textContent=s[1];var m=document.createElement('span');m.textContent=s[2];t.append(b,m);
    var sr=document.createElement('span');sr.className='sr';sr.textContent=s[0]+' – ';i.append(sr,e,t);d.appendChild(i)});return d}
- function aplicar(){var hd=document.querySelector('#view .cp > .cp-hd');if(!hd)return;
+ function aplicar(){document.querySelectorAll('.pc-seals').forEach(function(x){x.remove()});var hd=document.querySelector('#view .cp > .cp-hd');if(!hd)return;
   var sec=hd.parentElement;
   if(!(hd.previousElementSibling&&hd.previousElementSibling.classList.contains('r3-selos')))sec.insertBefore(faixa(),hd);
   var home=!!hd.querySelector('.d-feat');hd.classList.toggle('r3-home',home);
   if(home){hd.querySelectorAll(':scope > .pc-seals, :scope > .d-hero-lead').forEach(function(x){x.remove()})}
   else{hd.querySelectorAll(':scope > .pc-seals').forEach(function(x){x.remove()})}}
- function ini(){aplicar();var v=document.getElementById('view');if(v)new MutationObserver(function(){aplicar()}).observe(v,{childList:true,subtree:true})}
+ function ini(){aplicar();new MutationObserver(function(){aplicar()}).observe(document.body,{childList:true,subtree:true})}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();
 })();
