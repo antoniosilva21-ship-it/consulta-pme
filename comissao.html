@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Comissão Municipal | Consulta PME</title>
+<style>
+:root{color-scheme:light;--ink:#172c25;--green:#10553d;--mint:#e9f4ec;--muted:#52645d;--line:#d5e0da;--gold:#796007;--warn:#fff4d8;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f4f7f5}header{background:var(--green);color:#fff;padding:24px max(20px,calc((100% - 1020px)/2));border-bottom:4px solid #dbb645}header small{font-weight:700;letter-spacing:.08em}h1{font-size:clamp(1.5rem,4vw,2rem);line-height:1.2;margin:9px 0 4px}header p{margin:0;color:#e3f3e9}main{max-width:1060px;margin:auto;padding:20px}h2{font-size:1.3rem;margin:0 0 8px}h3{font-size:1.15rem;margin:0}h4{margin:12px 0 4px}p{margin:6px 0 12px}section,.group{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(14px,3vw,24px);margin-bottom:12px;box-shadow:0 2px 10px #102f1b08}section:focus-within{border-color:#9dbbab}.notice{border-left:4px solid #b9942d;background:var(--warn);padding:12px 14px;border-radius:6px;font-size:.94rem}.sub{font-size:.88rem;color:var(--muted)}label{display:block;font-weight:650;margin:8px 0}input,select,textarea,button{font:inherit}input[type=text],input[type=number],input[type=date],input[type=file],textarea,select{display:block;width:100%;min-height:44px;border:1px solid #aebdb3;background:#fff;border-radius:7px;padding:8px;color:var(--ink);font-weight:400}input[type=checkbox]{width:22px;height:22px;accent-color:var(--green);flex:none}input:focus-visible,button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ad7614;outline-offset:2px}button{min-height:44px;border:1px solid var(--green);border-radius:7px;background:var(--green);color:#fff;font-weight:650;padding:8px 14px;cursor:pointer}button.secondary{background:#fff;color:var(--green)}button:disabled{background:#e2e8e4;border-color:#ccd6d0;color:#5f6c65;cursor:not-allowed}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.row>*{min-width:0}.grow{flex:1 1 240px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.check{display:flex;align-items:flex-start;gap:10px;font-weight:400}.stat{border-radius:9px;background:var(--mint);padding:12px 14px;min-width:140px;flex:1}.stat strong{display:block;font-size:1.6rem;line-height:1.2;color:var(--green)}.badge{display:inline-block;border-radius:99px;padding:3px 9px;font-size:.85rem;font-weight:700;background:#f2e8d0;color:#5f4906}.badge.ok{background:var(--mint);color:var(--green)}.item{border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:10px;background:#f9fbf9;overflow-wrap:anywhere}.item p{white-space:pre-wrap}.item small{display:block;color:var(--muted)}.group-head{display:flex;justify-content:space-between;align-items:start;gap:8px;flex-wrap:wrap}.group-body{margin-top:12px}.originals{max-height:380px;overflow:auto;padding-right:6px}details summary{font-weight:650;cursor:pointer;color:var(--green);padding:7px 0}.error{color:#9c2920;font-weight:650}.good{color:var(--green);font-weight:650}.sticky{position:sticky;bottom:0;border-top:1px solid var(--line);background:#fff;margin-top:20px;padding:12px max(14px,calc((100% - 1020px)/2));box-shadow:0 -4px 16px #1b302014}.fragment{display:flex;align-items:start;gap:10px}.fragment div{flex:1;min-width:0}code{overflow-wrap:anywhere}textarea{min-height:90px;resize:vertical}.hidden,[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:560px){main{padding:12px}header{padding:16px}.sticky button{width:100%}.originals{max-height:520px}.grid{grid-template-columns:1fr}.stat{min-width:125px}.row{gap:8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><small>A S SILVA CONSULTORIA</small><h1>Comissão Municipal — Devolutiva das propostas</h1><p>Agrupamento, análise técnica e exportação pública revisada</p></header>
+<main>
+<section aria-labelledby="seg">
+<h2 id="seg">Ambiente local de trabalho</h2>
+<p>Esta ferramenta não envia dados pela internet. O arquivo importado e as propostas ficam apenas na memória desta aba. Trabalhe em dispositivo institucional autorizado; ao fechar ou recarregar a página, a revisão ainda não exportada será perdida.</p>
+<div class="notice"><b>Privacidade:</b> não publique o arquivo original nem números de protocolo, nomes, contatos, endereços, informações de saúde ou outros elementos identificáveis. Use sínteses redigidas e revisadas pela comissão. A checagem automática não substitui a revisão humana.</div>
+</section>
+<section aria-labelledby="imp">
+<h2 id="imp">1. Importar contribuições</h2>
+<p class="sub">CSV com cabeçalho, separado por vírgula, ponto e vírgula ou tabulação; JSON em lista de propostas ou respostas do painel. Não são aceitas planilhas binárias: exporte-as como CSV.</p>
+<div class="grid"><label>Arquivo local<input type="file" id="arquivo" accept=".csv,.json,.tsv,text/csv,application/json"></label><label>Código IBGE (opcional para registros sem código)<input id="ibge" type="text" inputmode="numeric" maxlength="7" placeholder="Ex.: 2211308" pattern="[0-9]{7}"></label></div>
+<div class="row"><button id="carregar">Importar e agrupar</button><button id="modelo" class="secondary">Baixar modelo CSV</button><button id="limpar" class="secondary" disabled>Limpar sessão</button></div>
+<p id="imp-status" role="status" aria-live="polite"></p>
+<details><summary>Colunas e formatos aceitos</summary><p>Campos: <code>municipio, objetivo, meta, tipo, estrategia, texto, protocolo</code>. Município: código IBGE de 7 dígitos; objetivo: número positivo; meta (opcional): código como 5.a. Tipo e estratégia podem estar vazios. O protocolo é opcional e não é exportado.</p><p>JSON também aceita <code>obj</code>, <code>est</code>, <code>texto</code>, <code>_props</code>, e respostas com <code>alteracoes</code>, <code>novas</code> e <code>objetivos[].proposta</code>. Respostas sem proposta textual não são grupos de proposta. Em arquivos com vários municípios, revise e exporte um por vez.</p></details>
+</section>
+<section id="painel" hidden aria-labelledby="ana">
+<h2 id="ana">2. Revisão técnica</h2>
+<div class="grid"><label>Município em análise<select id="municipios"></select></label><label>Participantes únicos confirmados (opcional)<input type="number" id="participantes" min="0" step="1" placeholder="Em branco = não confirmado"></label></div>
+<p class="sub">Informe o total de participantes únicos apenas se confirmado pela fonte oficial; o número de propostas não equivale ao número de pessoas.</p>
+<div class="row" aria-live="polite"><div class="stat"><strong id="totalProp">0</strong>Propostas</div><div class="stat"><strong id="totalGr">0</strong>Grupos</div><div class="stat"><strong id="totalAn">0</strong>Grupos aprovados</div><div class="stat"><strong id="totalSolo">0</strong>Grupos com proposta única</div></div>
+<p class="sub">Duplicatas literais normalizadas são agrupadas somente quando coincidem município, objetivo, meta, tipo e estratégia. Propostas próximas podem ser sugeridas para união manual. Números, negações e prazos são preservados. Frequência não determina mérito nem decisão.</p>
+<div class="grid"><label>Filtrar por objetivo<select id="filtro-obj"><option value="">Todos os objetivos</option></select></label><label>Situação<select id="filtro-rev"><option value="">Todas</option><option value="pend">Pendentes</option><option value="ok">Aprovados</option><option value="solo">Proposta única</option></select></label></div>
+</section>
+<div id="grupos"></div>
+<section id="publicar" hidden aria-labelledby="pub">
+<h2 id="pub">3. Conferência para publicação</h2>
+<p>O JSON público conterá somente códigos, contagens, sínteses redigidas, decisão e justificativa. A publicação depende de todas as propostas individuais conferidas e todos os grupos aprovados. Não inclui textos originais, arquivos importados, protocolo, segmento, identidade ou contato.</p>
+<p id="pub-falta" role="status" aria-live="polite"></p>
+<label class="check"><input type="checkbox" id="final-check"> <span>Confirmei que as sínteses e justificativas não contêm informações capazes de identificar participantes, inclusive indiretamente, e que os pareceres foram aprovados pela Comissão.</span></label>
+<div class="notice">O editor autorizado deve fazer upload de <code id="destino">data/devolutiva/&lt;IBGE&gt;.json</code> no repositório da consulta. Esta ferramenta não modifica o GitHub nem solicita credenciais. <a href="https://github.com/antoniosilva21-ship-it/consulta-pme/upload/main/data/devolutiva" target="_blank" rel="noopener noreferrer">Abrir pasta de publicação (editor autorizado)</a>. Os registros de protocolo e originais devem permanecer privados sob guarda institucional.</div>
+</section>
+</main>
+<div class="sticky" id="barra" hidden><div class="row"><span class="grow" id="export-status" role="status">Conclua a revisão para exportar.</span><button id="exportar" disabled>Exportar JSON público</button></div></div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;};
+const str=v=>typeof v==="string"||typeof v==="number"?String(v).trim():"";
+const norm=s=>str(s).normalize("NFKC").toLocaleLowerCase("pt-BR").replace(/\s+/g," ");
+const keynorm=s=>norm(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const digits=/^\d{7}$/;
+const DEC=["Acolhida","Parcialmente acolhida","Não acolhida"];
+const attr=(o,keys)=>{for(const k of keys)if(o[k]!=null&&str(o[k]))return str(o[k]);return "";};
+const isoDay=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
+const safeDay=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&!Number.isNaN(Date.parse(d))&&new Date(d+"T12:00:00Z").toISOString().slice(0,10)===d;
+let propostas=[],municipios=new Map(),ativo="",proxId=1,proxG=1,dirty=false;
+const protCode=p=>/^PME-(\d{7})-/.exec(p)?.[1]||"";
+function parseCSV(txt){
+ txt=txt.replace(/^\uFEFF/,"");let options=[",",";","\t"],counts=options.map(()=>0),q=false;
+ for(let i=0;i<txt.length;i++){const c=txt[i];if(c==='"')q=!q;else if(!q){if(c==="\n"||c==="\r")break;const n=options.indexOf(c);if(n>=0)counts[n]++;}}
+ const sep=options[counts.indexOf(Math.max(...counts))];let rows=[],row=[],v="",quoted=false,closed=false;
+ for(let i=0;i<txt.length;i++){const c=txt[i];if(quoted){if(c==='"'){if(txt[i+1]==='"'){v+='"';i++;}else {quoted=false;closed=true;}}else v+=c;continue;}
+ if(c==='"'&&v===""){quoted=true;closed=false;}else if(c===sep){row.push(v);v="";closed=false;}else if(c==="\n"||c==="\r"){if(c==="\r"&&txt[i+1]==="\n")i++;row.push(v);if(row.some(x=>x.trim()))rows.push(row);row=[];v="";closed=false;}else if(closed){if(!/\s/.test(c))throw Error("CSV com caracteres depois de aspas fechadas.");}else v+=c;}
+ if(quoted)throw Error("CSV com aspas não fechadas.");row.push(v);if(row.some(x=>x.trim()))rows.push(row);
+ if(!rows.length)throw Error("Arquivo vazio.");const h=rows.shift().map(x=>keynorm(x).replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,""));
+ if(h.some(x=>!x)||new Set(h).size!==h.length)throw Error("Cabeçalho vazio ou duplicado.");
+ return rows.map((r,i)=>{if(r.length!==h.length)throw Error("Linha CSV "+(i+2)+": número de colunas diferente do cabeçalho.");return Object.fromEntries(h.map((k,j)=>[k,r[j]]));});
+}
+const TYPE={alt:"ajuste",alteracao:"ajuste",aperfeicoamento:"ajuste",nova:"nova",livre:"livre",proposta:"livre"};
+function canonicalMeta(m,e,obj){if(m){const x=/^(\d{1,2})\.([a-z]|\d{1,2})$/i.exec(str(m));if(!x||Number(x[1])!==obj)throw Error("Meta inválida ou incompatível com objetivo.");return x[1]+"."+x[2].toLowerCase();}
+ const y=/^meta\s+(\d{1,2}\.[a-z])\b/i.exec(e);return y&&Number(y[1].split(".")[0])===obj?y[1].toLowerCase():"";}
+function extract(data,defaultCode){
+ let records,rootCode="";
+ if(Array.isArray(data))records=data;
+ else if(data&&typeof data==="object"){rootCode=attr(data,["municipio","cod","ibge","codigo_ibge"]);records=Array.isArray(data.respostas)?data.respostas:Array.isArray(data.propostas)?data.propostas:Array.isArray(data.docs)?data.docs:Array.isArray(data.items)?data.items:Array.isArray(data.results)?data.results:[data];}
+ else throw Error("JSON deve conter lista de propostas ou respostas.");
+ if(!records.length)throw Error("Nenhum registro no arquivo.");
+ const out=[],errors=[];let semProposta=0;
+ const add=(o,base,num)=>{
+ try{
+ if(!o||typeof o!=="object")throw Error("registro inválido");
+ const protocol=attr(o,["protocolo","protocol"])||base.protocol;
+ const ownCode=attr(o,["municipio","cod","ibge","codigo_ibge","codigo_municipio","codigo"]);
+ const extracted=protCode(protocol);const cod=ownCode||base.cod||extracted||defaultCode;
+ if(!digits.test(cod)||[ownCode,base.cod,extracted].some(c=>c&&c!==cod))throw Error("código IBGE ausente, inválido ou conflitante");
+ const obj=Number(attr(o,["objetivo","obj","n"]));if(!Number.isInteger(obj)||obj<1||obj>19)throw Error("objetivo deve ser número inteiro entre 1 e 19");
+ const e=attr(o,["estrategia","est"]);const meta=canonicalMeta(attr(o,["meta"]),e,obj);
+ const rawTipo=keynorm(attr(o,["tipo","type"]));const tipo=TYPE[rawTipo]||rawTipo||"livre";
+ const txt=attr(o,["texto","proposta","text"]);if(!txt)throw Error("proposta sem texto");
+ const just=attr(o,["just","justificativa"]);
+ out.push({id:proxId++,cod,obj,meta,tipo,estrategia:e,txt,just,protocol,ok:false});
+ }catch(err){errors.push("Registro "+num+": "+err.message+".");}};
+ for(let i=0;i<records.length;i++){const wrapper=records[i];const r=wrapper&&typeof wrapper.data==="object"&&!Array.isArray(wrapper.data)?wrapper.data:wrapper;
+ if(!r||typeof r!=="object"){errors.push("Registro "+(i+1)+": inválido.");continue;}
+ const base={protocol:attr(r,["protocolo","protocol"]),cod:attr(r,["municipio","cod","ibge","codigo_ibge","codigo_municipio"])||rootCode};
+ if(Array.isArray(r._props)){if(!r._props.length)semProposta++;r._props.forEach(x=>add(x,base,i+1));continue;}
+ if(Array.isArray(r.alteracoes)||Array.isArray(r.novas)||Array.isArray(r.objetivos)){
+ let before=out.length,errBefore=errors.length;
+ for(const x of (r.alteracoes||[]))add({...x,tipo:x.tipo||"alt"},base,i+1);
+ for(const x of (r.novas||[]))add({...x,tipo:x.tipo||"nova"},base,i+1);
+ for(const x of (r.objetivos||[]))if(str(x.proposta))add({...x,tipo:"livre",texto:x.proposta},base,i+1);
+ if(before===out.length&&errBefore===errors.length)semProposta++;
+ }else add(r,base,i+1);
+ }
+ if(errors.length)throw Error(errors.slice(0,8).join(" ") +(errors.length>8?" Mais "+(errors.length-8)+" inconsistências.":"")+" Corrija o arquivo e importe novamente; nada foi importado.");
+ if(!out.length)throw Error("Não foram encontradas propostas textuais para analisar.");
+ return {out,semProposta};
+}
+const groupKey=p=>JSON.stringify([p.cod,p.obj,p.meta,p.tipo,norm(p.estrategia)]);
+const exactKey=p=>JSON.stringify([groupKey(p),norm(p.txt),norm(p.just)]);
+function makeGroup(items){return {id:proxG++,obj:items[0].obj,meta:items[0].meta,items:items.slice(),sintese:"",decisao:"",justificativa:"",data:isoDay(),priv:false,approved:false};}
+function montar(items){const map=new Map();for(const p of items){const k=exactKey(p);if(!map.has(k))map.set(k,[]);map.get(k).push(p);}return [...map.values()].map(makeGroup);}
+function similarity(a,b){
+ if(groupKey(a)!==groupKey(b)||norm(a.just)!==norm(b.just))return 0;
+ const x=keynorm(a.txt),y=keynorm(b.txt);
+ const signature=t=>(t.match(/\d+(?:[.,]\d+)?%?|\b(?:nao|sem|contra|reduzir|aumentar|manter|diminuir|exceto|apenas|somente|antes|depois)\b/g)||[]).join("|");
+ if(signature(x)!==signature(y))return 0;
+ const tok=t=>[...t.matchAll(/[\p{L}\p{N}]+/gu)].map(m=>m[0]),X=tok(x),Y=tok(y);if(Math.min(X.length,Y.length)<4)return 0;
+ const jac=(a,b)=>{const A=new Set(a),B=new Set(b);let i=0;for(const t of A)if(B.has(t))i++;return i/Math.max(1,A.size+B.size-i);};
+ const big=z=>z.slice(1).map((v,i)=>z[i]+" "+v);
+ return .7*jac(X,Y)+.3*jac(big(X),big(Y));
+}
+const current=()=>municipios.get(ativo);
+function invalidate(g){g.approved=false;g.priv=false;$("final-check").checked=false;dirty=true;}
+function changeGroup(g,key,val){g[key]=val;if(key!=="priv")g.priv=false;g.approved=false;$("final-check").checked=false;dirty=true;updateSummary();}
+function split(g,p){if(g.items.length===1)return;g.items=g.items.filter(x=>x.id!==p.id);for(const x of g.items)x.ok=false;p.ok=false;invalidate(g);current().groups.push(makeGroup([p]));render();}
+function merge(g,h){const text="Unir os grupos? Leia todos os originais. A decisão e as sínteses anteriores dos dois grupos serão descartadas para nova revisão.";if(!confirm(text))return;
+ if(groupKey(g.items[0])!==groupKey(h.items[0]))return;const n=makeGroup([...g.items,...h.items]);for(const x of n.items)x.ok=false;
+ current().groups=current().groups.filter(x=>x!==g&&x!==h);current().groups.push(n);invalidate(n);render();}
+const pii=t=>/(?:[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|\bPME-\d{7}-[A-Z0-9-]+\b|\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b|(?:\+?55\s*)?\(?\d{2}\)?[\s.-]+\d{4,5}[\s.-]?\d{4}\b|\b\d{10,13}\b|https?:\/\/|\b(?:cpf|rg|whatsapp|telefone|e-mail|email)\b)/i.test(t);
+function validate(g){
+ if(!g.items.every(p=>p.ok))return "Conferir todas as propostas individuais.";
+ if(g.sintese.trim().length<8)return "Redigir uma síntese técnica (mínimo 8 caracteres).";
+ if(g.items.some(p=>norm(p.txt)===norm(g.sintese)))return "Reescrever a síntese: não copiar o original literalmente.";
+ if(!DEC.includes(g.decisao))return "Selecionar parecer.";
+ if(/\[[^\]]+\]/.test(g.sintese+" "+g.justificativa))return "Preencha os campos do modelo antes de aprovar.";
+ if(g.justificativa.trim().length<12)return "Justificar o parecer (mínimo 12 caracteres).";
+ if(pii(g.sintese+" "+g.justificativa))return "Revisar possível dado pessoal ou identificador no texto público.";
+ if(g.items.some(p=>p.protocol&&(g.sintese+" "+g.justificativa).includes(p.protocol)))return "Remover número de protocolo.";
+ if(!safeDay(g.data))return "Informar uma data válida.";
+ if(!g.priv)return "Confirmar revisão de privacidade do grupo.";
+ return "";
+}
+function updateSummary(){
+ const m=current();if(!m)return;const gs=m.groups,n=gs.reduce((s,g)=>s+g.items.length,0),an=gs.filter(g=>g.approved&&!validate(g)).length;
+ $("totalProp").textContent=n;$("totalGr").textContent=gs.length;$("totalAn").textContent=an;$("totalSolo").textContent=gs.filter(g=>g.items.length===1).length;
+ $("destino").textContent="data/devolutiva/"+ativo+".json";$("pub-falta").textContent=(gs.length-an)+" grupo(s) aguardando aprovação; "+(n-gs.flatMap(g=>g.items).filter(x=>x.ok).length)+" proposta(s) individual(is) ainda não conferida(s).";
+ const v=$("participantes").value;const partOk=v===""||(/^\d+$/.test(v)&&Number.isSafeInteger(Number(v))&&Number(v)>=0);
+ const ready=gs.length>0&&an===gs.length&&$("final-check").checked&&partOk;
+ $("exportar").disabled=!ready;$("export-status").textContent=ready?"Revisão concluída. JSON público pronto para exportação.":!partOk?"Total de participantes inválido.":"Conclua todas as revisões e confirme a privacidade.";
+ for(const g of gs){const root=document.getElementById("g"+g.id);if(!root)continue;const b=root.querySelector("[data-status]");b.textContent=g.approved&&!validate(g)?"Aprovado":"Pendente";b.classList.toggle("ok",g.approved&&!validate(g));}
+}
+function labelField(text,node){const l=el("label");l.append(el("span",text),node);return l;}
+function textField(g,key,title){const f=el("textarea");f.value=g[key];f.maxLength=800;f.addEventListener("input",()=>{changeGroup(g,key,f.value);const r=document.querySelector("#g"+g.id+" [data-priv]");if(r)r.checked=false;});return labelField(title,f);}
+function renderGroup(g,all){
+ const card=el("article",null,"group");card.id="g"+g.id;const head=el("div",null,"group-head");const code="G-"+String(all.indexOf(g)+1).padStart(3,"0");head.append(el("h3",code+" · Objetivo "+g.obj+(g.meta?" · Meta "+g.meta:"")));const badge=el("span","","badge");badge.dataset.status="";head.append(badge);card.append(head,el("p",g.items.length+" proposta"+(g.items.length===1?" única (não agrupada)":"s neste grupo")+(g.items[0].estrategia?" · Estratégia: "+g.items[0].estrategia:""),"sub"));
+ const det=el("details");det.open=true;det.append(el("summary","Conferir textos originais (uso restrito)"));const orig=el("div",null,"originals");
+ for(const p of g.items){const item=el("div",null,"item"),rr=el("div",null,"fragment");const ck=el("input");ck.type="checkbox";ck.id="p"+p.id;ck.checked=p.ok;ck.setAttribute("aria-label","Conferi a proposta "+p.id);
+ ck.addEventListener("change",()=>{p.ok=ck.checked;invalidate(g);const d=card.querySelector("[data-priv]");if(d)d.checked=false;updateSummary();});
+ const block=el("div");block.append(el("small","Proposta "+p.id+(p.protocol?" · Protocolo de uso restrito: "+p.protocol:"")),el("p",p.txt));if(p.just)block.append(el("p","Justificativa apresentada: "+p.just));
+ rr.append(ck,block);item.append(rr);
+ if(g.items.length>1){const b=el("button","Separar em grupo próprio","secondary");b.addEventListener("click",()=>split(g,p));item.append(b);}orig.append(item);}
+ const bulk=el("button","Confirmar leitura de todos os originais deste grupo","secondary");bulk.addEventListener("click",()=>{if(!confirm("Confirma que leu todos os textos deste grupo e verificou que têm o mesmo sentido?"))return;g.items.forEach(p=>p.ok=true);invalidate(g);render();});det.append(orig,bulk);card.append(det);
+ const suggestions=all.filter(h=>h!==g&&groupKey(h.items[0])===groupKey(g.items[0])).slice(0,60).filter(h=>similarity(g.items[0],h.items[0])>=.80).slice(0,5);
+ if(suggestions.length){const box=el("div",null,"notice");box.append(el("p","Possíveis semelhantes: confirme o sentido de cada texto antes de unir."));for(const h of suggestions){const b=el("button","Examinar união com G-"+String(all.indexOf(h)+1).padStart(3,"0"),"secondary");const d=el("details");d.append(el("summary","Grupo sugerido: "+String(all.indexOf(h)+1)),el("p",h.items.map(x=>x.txt).join("\n—\n")));b.addEventListener("click",()=>merge(g,h));d.append(b);box.append(d);}card.append(box);}
+ const grid=el("div",null,"grid");grid.append(textField(g,"sintese","Síntese pública redigida pela Comissão"),textField(g,"justificativa","Justificativa técnica e pública"));card.append(grid);
+ const row=el("div",null,"grid"),sel=el("select");sel.append(new Option("Selecione o parecer",""));for(const d of DEC)sel.add(new Option(d,d));sel.value=g.decisao;sel.addEventListener("change",()=>{changeGroup(g,"decisao",sel.value);card.querySelector("[data-priv]").checked=false;});
+ const dt=el("input");dt.type="date";dt.value=g.data;dt.addEventListener("change",()=>{changeGroup(g,"data",dt.value);card.querySelector("[data-priv]").checked=false;});row.append(labelField("Decisão da Comissão",sel),labelField("Data do parecer",dt));card.append(row);
+ const modelo=el("button","Usar modelo de justificativa","secondary");modelo.addEventListener("click",()=>{if(!DEC.includes(g.decisao)){alert("Selecione primeiro a decisão da Comissão.");return;}if(g.justificativa&&!confirm("Substituir a justificativa atual pelo modelo editável?"))return;const modelos={"Acolhida":"A proposta foi acolhida porque [fundamento técnico]. Será incorporada ao PME por meio de [encaminhamento].","Parcialmente acolhida":"A proposta foi acolhida parcialmente: [parte incorporada]. A parte restante não foi incorporada devido a [fundamento técnico].","Não acolhida":"A proposta não foi acolhida devido a [fundamento técnico]. A Comissão registra [encaminhamento ou alternativa, quando aplicável]."};changeGroup(g,"justificativa",modelos[g.decisao]);render();});card.append(modelo);
+ const ck=el("input");ck.type="checkbox";ck.dataset.priv="";ck.checked=g.priv;ck.addEventListener("change",()=>changeGroup(g,"priv",ck.checked));const l=el("label",null,"check");l.append(ck,el("span","Revisei os textos públicos deste grupo e confirmei que não expõem participante, protocolo, contato nem identificação indireta."));card.append(l);
+ const status=el("p",null,"sub");status.setAttribute("role","status");const btn=el("button","Aprovar grupo");btn.addEventListener("click",()=>{const msg=validate(g);status.textContent=msg||"Grupo aprovado pela Comissão.";status.className=msg?"error":"good";g.approved=!msg;$("final-check").checked=false;dirty=true;updateSummary();});card.append(btn,status);
+ return card;
+}
+function render(){
+ const m=current();if(!m)return;
+ const groups=m.groups.slice().sort((a,b)=>a.obj-b.obj||a.meta.localeCompare(b.meta)||b.items.length-a.items.length||a.id-b.id);m.groups=groups;
+ const obj=$("filtro-obj"),old=obj.value;obj.replaceChildren(new Option("Todos os objetivos",""));for(const n of [...new Set(groups.map(g=>g.obj))])obj.add(new Option("Objetivo "+n,String(n)));obj.value=old;
+ const out=$("grupos");out.replaceChildren();const f=obj.value,rev=$("filtro-rev").value;
+ const filtered=groups.filter(g=>(!f||String(g.obj)===f)&&(!rev||rev==="solo"&&g.items.length===1||rev==="ok"&&g.approved||rev==="pend"&&!g.approved));
+ for(const g of filtered)out.append(renderGroup(g,groups));if(!filtered.length)out.append(el("p","Nenhum grupo atende ao filtro.","notice"));updateSummary();
+}
+function setup(data){propostas=data.out;municipios=new Map();for(const p of propostas){if(!municipios.has(p.cod))municipios.set(p.cod,{items:[],groups:[],part:""});municipios.get(p.cod).items.push(p);}const list=$("municipios");list.replaceChildren();for(const [c,m] of [...municipios].sort((a,b)=>a[0].localeCompare(b[0]))){m.groups=montar(m.items);list.add(new Option(c+" · "+m.items.length+" propostas",c));}
+ ativo=list.value;$("participantes").value="";$("final-check").checked=false;["painel","publicar","barra"].forEach(i=>$(i).hidden=false);$("limpar").disabled=false;dirty=true;render();
+}
+function download(name,body,mime){const u=URL.createObjectURL(new Blob([body],{type:mime}));const a=el("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+function exportData(){const m=current();if(!m||!m.groups.length||!$("final-check").checked||m.groups.some(g=>!g.approved||validate(g)))throw Error("Conclua a revisão de todos os grupos e a conferência final.");
+ const s=$("participantes").value;if(s!==""&&(!/^\d+$/.test(s)||!Number.isSafeInteger(Number(s))))throw Error("Total de participantes inválido.");
+ const g=m.groups;return {versao:1,municipio:ativo,geradoEm:new Date().toISOString(),totais:{participantes:s===""?null:Number(s),propostas:g.reduce((x,y)=>x+y.items.length,0),grupos:g.length,analisadas:g.length},grupos:g.map((x,i)=>({codigo:"G-"+String(i+1).padStart(3,"0"),objetivo:x.obj,meta:x.meta,quantidade:x.items.length,sintese:x.sintese.trim(),decisao:x.decisao,justificativa:x.justificativa.trim(),data:x.data}))};}
+$("carregar").addEventListener("click",async()=>{const f=$("arquivo").files[0],s=$("imp-status"),ib=str($("ibge").value);if(!f){s.textContent="Selecione um arquivo.";s.className="error";return;}if(ib&&!digits.test(ib)){s.textContent="Informe código IBGE de 7 dígitos.";s.className="error";return;}if(f.size>25*1024*1024){s.textContent="Arquivo acima de 25 MB. Divida por município.";s.className="error";return;}if(propostas.length&&!confirm("Substituir as propostas e revisões da sessão atual?"))return;
+ try{const raw=await f.text();const isJson=/\.json$/i.test(f.name)||/^[\s\uFEFF]*[\[{]/.test(raw);const obj=isJson?JSON.parse(raw.replace(/^\uFEFF/,"")):parseCSV(raw);const p=extract(obj,ib);setup(p);s.textContent=p.out.length+" proposta(s) importada(s), "+municipios.size+" município(s). "+p.semProposta+" resposta(s) sem proposta textual. Nenhum dado enviado.";s.className="good";$("arquivo").value="";}catch(e){s.textContent=e.message;s.className="error";}
+});
+$("municipios").addEventListener("change",()=>{ativo=$("municipios").value;$("participantes").value=current().part;$("final-check").checked=false;$("filtro-obj").value="";$("filtro-rev").value="";render();});
+$("participantes").addEventListener("input",()=>{current().part=$("participantes").value;$("final-check").checked=false;dirty=true;updateSummary();});
+$("final-check").addEventListener("change",updateSummary);$("filtro-obj").addEventListener("change",render);$("filtro-rev").addEventListener("change",render);
+$("modelo").addEventListener("click",()=>download("modelo-propostas.csv","\uFEFFmunicipio;objetivo;meta;tipo;estrategia;texto;protocolo\r\n2211308;5;5.a;livre;;Exemplo de proposta fictícia;\r\n","text/csv;charset=utf-8"));
+$("limpar").addEventListener("click",()=>{if(!confirm("Limpar todas as propostas e revisões desta sessão?"))return;propostas=[];municipios.clear();ativo="";dirty=false;$("grupos").replaceChildren();$("arquivo").value="";$("limpar").disabled=true;["painel","publicar","barra"].forEach(i=>$(i).hidden=true);$("imp-status").textContent="Sessão limpa.";});
+$("exportar").addEventListener("click",()=>{try{const data=exportData();download(ativo+".json",JSON.stringify(data,null,2),"application/json");$("export-status").textContent="JSON gerado; encaminhe ao editor autorizado para publicação.";dirty=municipios.size>1;}catch(e){$("export-status").textContent=e.message;}});
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue="";}});
+</script>
+</body>
+</html>
