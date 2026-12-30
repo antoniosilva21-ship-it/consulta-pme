@@ -88,6 +88,7 @@
 .cp .dv-stat{border:1px solid #cbdcd5;background:#f2f8f5;border-radius:12px;padding:14px;min-width:0}
 .cp .dv-stat b{display:block;color:#0a553f;font-size:clamp(1.4rem,3vw,2rem);line-height:1.2}
 .cp .dv-stat span,.cp .dv-sub{font-size:max(14px,.9rem);color:#435b50}
+.cp .dv-group[hidden],.cp [data-dv-none][hidden]{display:none!important}
 .cp .dv-group{border:1px solid #d1dfd8;border-radius:12px;margin:12px 0;padding:16px;overflow-wrap:anywhere}
 .cp .dv-group h4{margin:8px 0;color:#164d3c}
 .cp .dv-group p{margin:8px 0}
@@ -148,9 +149,10 @@ cpTopo=function(e){return oldTopo(e).replace("<b>Devolutiva</b>","<b>Resultados 
 cpDev=function(e){
  const old=oldDev(e),start=old.indexOf('<div class="cp-row cp-q-row">'),end=old.indexOf('<h4>Propostas analisadas</h4>');
  let protocol=start>=0&&end>=start?old.slice(start,end):"";
+ protocol=protocol.replace('aria-describedby="cp-dev-err"','aria-describedby="cp-dev-help"');
  protocol=protocol.replace(/Aguardando a análise da Comissão/g,"Sem resposta individual registrada. Consulte também a devolutiva coletiva por objetivo.");
  const expanded=S.cpDevBusca||S.cpProtCarr?" open":"";
- return '<div class="cp-dev"><h3>Resultados e devolutiva</h3><p>Acompanhe como as contribuições da sociedade foram consideradas na construção do novo PME. As decisões serão apresentadas por grupos de propostas semelhantes, com justificativa da Comissão.</p>'+report(String(e))+'<details class="dv-protocol"'+expanded+'><summary>Consultar meu protocolo</summary><p>Use o protocolo que recebeu ao enviar a contribuição para conferir o registro. A decisão coletiva pode ser encontrada por objetivo no relatório acima, quando publicado.</p>'+protocol+'</details></div>';
+ return '<div class="cp-dev"><h3>Resultados e devolutiva</h3><p>Acompanhe como as contribuições da sociedade foram consideradas na construção do novo PME. As decisões serão apresentadas por grupos de propostas semelhantes, com justificativa da Comissão.</p>'+report(String(e))+'<details class="dv-protocol"'+expanded+'><summary>Consultar meu protocolo</summary><p id="cp-dev-help">Use o protocolo que recebeu ao enviar a contribuição para conferir o registro. A decisão coletiva pode ser encontrada por objetivo no relatório acima, quando publicado.</p>'+protocol+'</details></div>';
 };
 document.addEventListener("change",ev=>{
  const el=ev.target.closest("[data-dv-filter]");if(!el)return;
